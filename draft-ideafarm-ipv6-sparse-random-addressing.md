@@ -121,7 +121,8 @@ Implementations of the proposed solution must offer compelling content to overco
 paying subscribers.  Consumers of the conventional World Wide Web (WWW) expect to access content anonymously, without
 paying any money and without installing or using any software other than a browser.  The proposed solution presents
 an entirely different user experience characterized by accountability and trust.  For access, each user must
-purchase a subscription and must use a "key program" that is customized with provisioned credentials.  Before being allowed
+purchase a subscription and must use a "key program" that is customized with provisioned credentials.  (Customization introduces
+additional friction because custom executables cannot accumulate reputation.)  Before being allowed
 to purchase a subscription, each person must present an identification document to, and be video recorded by, a payment
 processor's automated identity and liveness verification system.  Each accepted subscriber has a verified legal identity and
 is subject to civil and criminal jurisdiction, and must also establish trustworthiness by participating in a small trust-circle group of
