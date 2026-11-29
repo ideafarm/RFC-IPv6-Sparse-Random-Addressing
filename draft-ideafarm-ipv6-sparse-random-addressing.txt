@@ -4,8 +4,8 @@
 
 IP Version 6 Working Group                                W. O. Ideafarm
 Internet-Draft                                              IDEAFARM.COM
-Intended status: Informational                          28 November 2026
-Expires: 1 June 2027
+Intended status: Informational                          29 November 2026
+Expires: 2 June 2027
 
 
                      IPv6 Sparse Random Addressing
@@ -15,7 +15,8 @@ Abstract
 
    This document discusses how "sparse random addressing" can use the
    vast 128-bit IPv6 address space to defeat Distributed Denial of
-   Service (DDoS) attacks, and also to create paid-access websites.  The
+   Service (DDoS) attacks, create paid-access websites, create
+   accountability, and establish the rule of law on the Internet.  The
    essential idea is to use the Interface Identifier (IID) portion of an
    IPv6 address as a time-based password that only paid subscribers
    know.  Each subscriber has a unique secret and therefore uses a
@@ -72,7 +73,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 1 June 2027.
+   This Internet-Draft will expire on 2 June 2027.
 
 Copyright Notice
 
