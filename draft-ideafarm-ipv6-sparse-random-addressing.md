@@ -206,9 +206,9 @@ be advertised and rotated, which will increase the number of prefixes in the DFZ
 
 # A New Opportunity and Cost/Benefit Decision
 
-The proposed solution could defeat Distributed Denial of Service (DDoS) attacks, facilitate paid-access websites,
-and create accountability to establish the rule of law on the Internet.  Sparse Random Addressing,
-which can only be done with IPv6, just might become the "killer app" that drives universal migration to IPv6.
+The proposed solution defeats Distributed Denial of Service (DDoS) attacks, facilitates paid-access websites,
+and creates accountability to establish the rule of law on the Internet.  Sparse Random Addressing,
+which can only be done with IPv6, is the "killer app" that will drive universal migration to IPv6.
 
 If these benefits are viewed as significant, the Internet community can then discuss what level of incremental
 processing cost it is willing to bear, in the form of more expensive routers and higher energy consumption, to
