@@ -71,6 +71,8 @@ attacker's payoff matrix, while adding only trivial computational, memory, and b
 Deterrence is achieved by combining (1) a hardened primary system, (2) an orthogonally hardened fallback system, and (3) operational and user
 norms in which occasional outages reinforce collective threat awareness and galvanize defensive vigilance.
 
+# 
+
 The fallback system does not use a BGP peer.  The primary system impacts BGP as follows.  Every 84 seconds, a new /48 prefix is randomly
 selected from a /36 block that is authenticated with Resource Public Key Infrastructure (RPKI), with a single Route Origin
 Authorization (ROA) that specifies the /36 and authorizes prefixes up to /48.  The new /48 is advertised, and, after 16 intervals
