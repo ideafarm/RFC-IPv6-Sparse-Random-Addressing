@@ -222,8 +222,14 @@ obtain those benefits.
 
 # Security Considerations
 
-[TODO Security]
-
+Securing the Internet against emerging AI-enhanced threats will require "one for all, all for one" community
+thinking.  The most effective way to secure any component of the Internet is to just turn it off, but, of
+course, that doesn't optimize the big picture.  The use of sparse random secret IPv6 addresses is a novel
+idea, and network engineers exhausted from continually "fighting fires" to keep their little pieces of the
+current Internet running might not have the capacity for caring about the big picture.  But, as any firefighter
+will tell you, extinguishing a fire requires big picture thinking.  In the big picture, establishing
+accountability and the rule of law within the global Internet will rid us all of the arsonists who keep
+us so busy, and IPv6 Sparse Random Secret Addressing will do that.
 
 # IANA Considerations
 
@@ -244,6 +250,33 @@ Required IP compliant processing:  External BGP peers SHALL NOT drop routes for 
 block based upon prefix lengths from /0 through /128.  To limit the number of DFZ prefix space
 entries for destinations in this block, routers SHALL enforce sparseness, using any of the algorithms
 specified in this document.
+
+
+# Enforcement of Sparseness
+
+Reserving a block of addresses for IPv6 Sparse Random Secret Addressing would enable the global routing
+of prefixes longer than /48 while continuing to constrain growth of the DFZ prefix space.  One simple
+algorithm for enforcing sparseness in the reserved block would be to globally route a prefix of any
+length up to /120 but to require each prefix to be nibble-wise unique, byte-wise unique, or word-wise unique.  For example, if
+the prefix
+
+    1111:2222:3333:4444:5555:6666:7777::/112
+
+is advertised, then nibble-wise uniqueness would bar advertisement of any other prefix beginning with
+
+    1111:2222:3333:4444:5555:6666:777::/108
+
+and byte-wise uniqueness would bar advertisement of any other prefix beginning with
+
+    1111:2222:3333:4444:5555:6666:77::/104
+
+and word-wise uniqueness would bar advertisement of any other prefix beginning with
+
+    1111:2222:3333:4444:5555:6666::/96
+
+There is no benefit from reserving a block of addresses unless longer addresses are given global routability
+within the block, and this SHOULD NOT be done without enforcing sparseness in a standard way.  Further
+discussion is warranted.
 
 
 
