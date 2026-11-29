@@ -68,10 +68,8 @@ carrier-grade forwarding hardware and energy, must not rise unreasonably relativ
 
 The proposed solution is intended to deprive would-be attackers of both ability and incentive, or even to invert the
 attacker's payoff matrix, while adding only trivial computational, memory, and bandwidth burden to the global BGP control plane.
-Deterrence is achieved by combining (1) a hardened primary system, (2) a fallback system of orthogonal mechanisms
-that use need-to-know secrecy and vetting by small trust circles of subscribers to limit attack surface and blast radius,
-and (3) operational and user norms in which occasional outages reinforce collective threat awareness and galvanize defensive
-vigilance.
+Deterrence is achieved by combining (1) a hardened primary system, (2) an orthogonally hardened fallback system, and (3) operational and user
+norms in which occasional outages reinforce collective threat awareness and galvanize defensive vigilance.
 
 The fallback system does not use a BGP peer.  The primary system impacts BGP as follows.  Every 84 seconds, a new /48 prefix is randomly
 selected from a /36 block that is authenticated with Resource Public Key Infrastructure (RKPI), with a single Route Origin
