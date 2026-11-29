@@ -4,31 +4,23 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>IPv6 Sparse Random Addressing</title>
+<title>IPv6 Sparse Random Secret Addressing</title>
 <meta content="Wo Of Ideafarm" name="author">
 <meta content="
-       This document discusses how &quot;sparse random addressing&quot; can use the vast 128-bit IPv6 address space
-to defeat Distributed Denial of Service (DDoS) attacks, create paid-access websites, create accountability, and establish the rule
-of law on the Internet.  The essential idea is to use the
-Interface Identifier (IID) portion of an IPv6 address as a time-based password that only paid subscribers know.  Each
-subscriber has a unique secret and therefore uses a unique IPv6 address at any point in time to access the
-website.  Sparseness prevents attack packets from reaching the web server.  Uniqueness creates
-accountability.  Routers use secret allowlisted prefixes to prevent Neighbor Cache exhaustion and Internet Control Message Protocol
-version 6 (ICMPv6) Neighbor Solicitation storms.  Border
-Gateway Protocol (BGP) route propagation delay is exploited to mitigate subnet-wide volumetric attacks (&quot;carpet bombing&quot;), and
-the system includes a last-resort failover mechanism to switch to an alternative system hardened using orthogonal mechanisms
-that rely on need-to-know secrecy and vetting within small, difficult-to-infiltrate trust-circle groups
-of subscribers, to limit attack surface and blast radius. The intended result for would-be attackers: High expense
-and no significant damage.  The author's implementation of the solution proposed in this document accomplishes this with twelve inexpensive
-Virtual Private Servers (VPS) without the cost, latency, or single point of failure brittleness of an Internet that routes
-traffic through a few massive third-party scrubbing systems.  This document, and the author's implementation, focus on
-hardening web servers, but the approach can be applied more generally. 
+       The 128-bit IPv6 address space is vast.  Sparse random secret addressing can defeat Distributed Denial of Service (DDoS) attacks,
+facilitate paid-access websites, and create accountability to establish the rule of law on the Internet.  Address secrecy is
+achieved by embedding three time-based passwords within the advertised prefix and Interface Identifier (IID) portions. 
+       The passwords are calculated using unique secrets provisioned to each subscriber.  Route secrecy is achieved by rotating a set
+of advertised routes every 84 seconds, creating a race that bad actors can't win.  Sparseness prevents attack packets from reaching
+the web server.  Uniqueness creates accountability.  An orthogonally hardened fallback system deprives the attacker of any chance
+to inflict harm. This document focuses on providing hardened web hosting, but secret addressing can be applied more generally. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="ipv6" name="keyword">
 <meta content="address exhaustion" name="keyword">
 <meta content="route flapping" name="keyword">
 <meta content="bgp update" name="keyword">
+<meta content="dfz growth" name="keyword">
 <meta content="draft-ideafarm-ipv6-sparse-random-addressing-latest" name="ietf.draft">
 <!-- Generator version information:
   xml2rfc 3.35.0
@@ -1058,7 +1050,7 @@ svg {
 <table class="ears">
 <thead><tr>
 <td class="left">Internet-Draft</td>
-<td class="center">Sparse Addressing</td>
+<td class="center">Secret Addressing</td>
 <td class="right">November 2026</td>
 </tr></thead>
 <tfoot><tr>
@@ -1091,25 +1083,16 @@ svg {
 </dd>
 </dl>
 </div>
-<h1 id="title">IPv6 Sparse Random Addressing</h1>
+<h1 id="title">IPv6 Sparse Random Secret Addressing</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This document discusses how "sparse random addressing" can use the vast 128-bit IPv6 address space
-to defeat Distributed Denial of Service (DDoS) attacks, create paid-access websites, create accountability, and establish the rule
-of law on the Internet.  The essential idea is to use the
-Interface Identifier (IID) portion of an IPv6 address as a time-based password that only paid subscribers know.  Each
-subscriber has a unique secret and therefore uses a unique IPv6 address at any point in time to access the
-website.  Sparseness prevents attack packets from reaching the web server.  Uniqueness creates
-accountability.  Routers use secret allowlisted prefixes to prevent Neighbor Cache exhaustion and Internet Control Message Protocol
-version 6 (ICMPv6) Neighbor Solicitation storms.  Border
-Gateway Protocol (BGP) route propagation delay is exploited to mitigate subnet-wide volumetric attacks ("carpet bombing"), and
-the system includes a last-resort failover mechanism to switch to an alternative system hardened using orthogonal mechanisms
-that rely on need-to-know secrecy and vetting within small, difficult-to-infiltrate trust-circle groups
-of subscribers, to limit attack surface and blast radius. The intended result for would-be attackers: High expense
-and no significant damage.  The author's implementation of the solution proposed in this document accomplishes this with twelve inexpensive
-Virtual Private Servers (VPS) without the cost, latency, or single point of failure brittleness of an Internet that routes
-traffic through a few massive third-party scrubbing systems.  This document, and the author's implementation, focus on
-hardening web servers, but the approach can be applied more generally.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">The 128-bit IPv6 address space is vast.  Sparse random secret addressing can defeat Distributed Denial of Service (DDoS) attacks,
+facilitate paid-access websites, and create accountability to establish the rule of law on the Internet.  Address secrecy is
+achieved by embedding three time-based passwords within the advertised prefix and Interface Identifier (IID) portions.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-2">The passwords are calculated using unique secrets provisioned to each subscriber.  Route secrecy is achieved by rotating a set
+of advertised routes every 84 seconds, creating a race that bad actors can't win.  Sparseness prevents attack packets from reaching
+the web server.  Uniqueness creates accountability.  An orthogonally hardened fallback system deprives the attacker of any chance
+to inflict harm. This document focuses on providing hardened web hosting, but secret addressing can be applied more generally.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
