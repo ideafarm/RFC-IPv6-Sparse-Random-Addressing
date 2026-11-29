@@ -77,7 +77,7 @@ Authorization (ROA) that specifies the /36 and authorizes prefixes up to /48.  T
 (22.4 minutes), is withdrawn, maintaining a steady-state footprint of 16 active /48 routes.  The rhythm of BGP updates is constant
 like the ticking of a clock, except that all prefixes are withdrawn for several hours if a major volumetric attack is detected,
 so there is no attack or act-of-God scenario in which a destabilizing feedback loop can arise.
- 
+
 Each /48 is a single-homed, unicast, non-transit leaf prefix entering the global Default-Free Zone (DFZ) through a single Origin ASN.
 The announcement of each /48, and scheduled withdrawal 22.4 minutes later, is completely isolated to that Network Layer Reachability
 Information (NLRI) and does not trigger BGP path exploration, multihomed tie-breaking, or RPKI cache churn.  Each lifecycle event incurs
