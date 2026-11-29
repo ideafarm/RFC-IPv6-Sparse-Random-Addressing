@@ -139,8 +139,8 @@ Table of Contents
    attack on a subscriber trust circle only affects a few subscribers,
    and has no effect at all when the fallback system isn't being used
    because the primary system is not being attacked.  The primary (BGP)
-   system operates at lower cost, but the two systems deliver largely
-   indistinguishable user experiences.
+   system operates at lower cost, and the fallback system delivers an
+   inferior but adequate user experience.
 
    Implementations of the proposed solution must offer compelling
    content to overcome significant friction to attract paying
