@@ -82,7 +82,14 @@ zero inter-AS path exploration, and zero RPKI repository or RPKI-to-Router (RTR)
 /48 will have been withdrawn 84 seconds earlier. Under best practice Route Flap Damping (RFD) settings (RIPE-580), the probability of
 suppression is astronomically small. To eliminate the need to maintain and secretly communicate state, nothing is done to prevent such collisions.
 
+Deploying sparse random addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
+would place a new processing burden on the global BGP system, but that burden is optimized to be trivial.
+
 # Robustness, Attack Surface, and Blast Radius
+
+The objective in randomizing the prefix is to exploit asymmetries that put a Distributed Denial of Service (DDoS) attacker and his botnet
+at a disadvantage.  In the author's implementation, this is done by withdrawing the eldest prefix and advertising a new prefix every 84 seconds,
+with each prefix being advertised for 22.4 minutes.
 
 Secured connections are supported by using a specially designed Domain Name System (DNS) zone server that authenticates the
 server's domain without allowing peers to query it to discover the secret IPv6 addresses being used.  Would-be attackers
@@ -193,15 +200,9 @@ address exhaustion concern.
 
 Explosive growth of the DFZ prefix space, not address exhaustion, will likely be what constrains
 use of the vast IPv6 address space.  Even if prefixes longer than 48 bits are dropped, that leaves up
-to 281 trillion prefixes requiring global routability.  Sparse random addressing "theoretically" does
-not increase the number of prefixes advertised, but in practice it will, because multiple prefixes must
-be advertised at the same time, which will increase the number of prefixes in the
-DFZ prefix space. As discussed below, the objective in randomizing the prefix is to
-exploit asymmetries that put a Distributed Denial of Service (DDoS) attacker and his botnet at a disadvantage.  In the experimental
-implementation described below, this is done by withdrawing the eldest prefix and advertising a new prefix every 84 seconds,
-with each prefix being advertised for 22.4 minutes.  Deploying sparse random
-addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
-would place a new processing burden on the global BGP system.
+to 281 trillion prefixes requiring global routability.  Sparse random addressing does not necessarily
+increase the number of prefixes advertised, but an implementation that uses secret prefixes will, because multiple prefixes must
+be advertised and rotated, which will increase the number of prefixes in the DFZ prefix space.
 
 # A New Opportunity and Cost/Benefit Decision
 
