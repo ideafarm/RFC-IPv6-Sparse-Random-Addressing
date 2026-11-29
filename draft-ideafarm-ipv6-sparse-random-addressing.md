@@ -60,7 +60,7 @@ that such hardening is done at a reasonable operational and capital cost and in 
 at scale. BGP convergence must not be destabilized, and the size of the DFZ prefix space, along with the cost of
 carrier-grade forwarding hardware and energy, must not rise unreasonably relative to the benefits gained.
 
-The proposed solution is intended to deprive would-be attackers of both ability and incentive, or even to invert the
+The proposed solution deprives would-be attackers of both ability and incentive, and even inverts the
 attacker's payoff matrix, while adding only trivial computational, memory, and bandwidth burden to the global BGP control plane.
 Deterrence is achieved by combining (1) a hardened primary system, (2) an orthogonally hardened fallback system, and (3) operational and user
 norms in which occasional outages reinforce collective threat awareness and galvanize defensive vigilance.
