@@ -85,7 +85,7 @@ to discourage the attack of the other system.  An attacker who is able to monito
 on advertised prefixes will merely result in clients switching to the fallback system, which can only be attacked by infiltrating
 a subscriber trust-circle.  An attack on a subscriber trust circle only affects a few subscribers, and has no effect at all
 when the fallback system isn't being used because the primary system is not being attacked.  The primary (BGP) system operates at
-lower cost, but the two systems deliver largely indistinguishable user experiences.
+lower cost, and the fallback system delivers an inferior but adequate user experience.
 
 Implementations of the proposed solution must offer compelling content to overcome significant friction to attract
 paying subscribers.  Consumers of the conventional World Wide Web (WWW) expect to access content anonymously, without
