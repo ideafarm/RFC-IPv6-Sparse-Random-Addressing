@@ -187,7 +187,7 @@ Table of Contents
 
    The author's implementation of the proposed solution uses twelve
    inexpensive VPS and a single /36 address block for the primary
-   system, including order fulfillment.  If IPv6 Sparse Random
+   system, including order fulfillment.  If IPv6 Sparse Random Secret
    Addressing is deployed at scale globally, this will likely be done,
    not by individual content creators who would each need a /36 block,
    but by suppliers in a competitive market for such hosting services.
@@ -333,7 +333,7 @@ Table of Contents
 
    The proposed solution defeats Distributed Denial of Service (DDoS)
    attacks, facilitates paid-access websites, and creates accountability
-   to establish the rule of law on the Internet.  Sparse Random
+   to establish the rule of law on the Internet.  Sparse Random Secret
    Addressing, which can only be done with IPv6, is the "killer app"
    that will drive universal migration to IPv6.
 
@@ -371,8 +371,8 @@ Table of Contents
    This document proposes that a /16 block be reserved for sparse random
    addressing:
 
-   Block: 2003::/16 Name: Sparse Random Addressing RFC: [This document]
-   Allocation Date: [TBD] Termination Date: N/A Source: TRUE
+   Block: 2003::/16 Name: Sparse Random Secret Addressing RFC: [This
+   document] Allocation Date: [TBD] Termination Date: N/A Source: TRUE
    Destination: TRUE Forwardable: TRUE Globally Reachable: TRUE
    Reserved-by-Protocol: TRUE
 
@@ -429,7 +429,7 @@ Acknowledgments
 
    The author thanks the ARIN Regional Internet Registry for providing
    the IPv6 /36 block used in the author's production implementation of
-   IPv6 Sparse Random Addressing.
+   IPv6 Sparse Random Secret Addressing.
 
    This document was formatted and uploaded to the IETF Datatracker
    database using the wonderful automation tool created by Martin
