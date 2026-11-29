@@ -144,13 +144,9 @@ policy neither contemplates nor provides for using the vast IPv6 address space i
 than the way that IPv4 addresses have been used for a half century, one unchanging public address
 per device.
 
-This document proposes that portions of an IPv6 address be used as time-based passwords, describes
-a particular experimental implementation and preliminary findings from studying it, and discusses
-the costs and benefits, both to individual organizations and to the Internet community, of using
-the vast IPv6 address space in this new way.
-
-Time-based passwords have become widely used to provide "two factor authentication" when a user logs into a
-website.  In that application, brute force password attacks are prevented by requiring that the
+This document proposes that portions of an IPv6 address be used as time-based passwords.  Time-based passwords have
+become widely used to provide "two factor authentication" when a user logs into a website.  In that application,
+brute force password attacks are prevented by requiring that the
 user also enter a time-based password that is calculated using the current time and a secret that
 only he and the web server knows.  Current practice allocates 64 bits for the Interface Identifier (IID) portion of
 an IPv6 address, which is vast relative to the number of distinct values needed to identify each
