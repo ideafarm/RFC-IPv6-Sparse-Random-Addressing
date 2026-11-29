@@ -212,16 +212,17 @@ Table of Contents
    must purchase a subscription and must use a "key program" that is
    customized with provisioned credentials.  (Customization introduces
    additional friction because custom executables cannot accumulate
-   reputation.)  Before being allowed to purchase a subscription, each
-   person must present an identification document to, and be video
-   recorded by, a payment processor's automated identity and liveness
-   verification system.  Each accepted subscriber has a verified legal
-   identity and is subject to civil and criminal jurisdiction, and must
-   also establish trustworthiness by participating in a small trust-
-   circle group of subscribers.  But once granted access and accepted as
-   trustworthy, subscribers enjoy a social experience that is quite
-   unlike anything possible on the conventional, unauthenticated, open-
-   access WWW.
+   hash-based reputation, but this can be mitigated with domain-based
+   reputation and accountability.)  Before being allowed to purchase a
+   subscription, each person must present an identification document to,
+   and be video recorded by, a payment processor's automated identity
+   and liveness verification system.  Each accepted subscriber has a
+   verified legal identity and is subject to civil and criminal
+   jurisdiction, and must also establish trustworthiness by
+   participating in a small trust-circle group of subscribers.  But once
+   granted access and accepted as trustworthy, subscribers enjoy a
+   social experience that is quite unlike anything possible on the
+   conventional, unauthenticated, open-access WWW.
 
 5.  Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses
 
