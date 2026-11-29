@@ -168,8 +168,8 @@ global routing table. As discussed below, the objective in randomizing the prefi
 exploit asymmetries that put a Distributed Denial of Service (DDoS) attacker and his botnet at a disadvantage.  In the experimental
 implementation described below, this is done by withdrawing the eldest prefix and advertising a new prefix every 84 seconds,
 with each prefix being advertised for 22.4 minutes.  Deploying sparse random
-addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message once
-each minute, would place a new processing burden on the global BGP system.
+addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
+would place a new processing burden on the global BGP system.
 
 This document is a working draft that presents the current status of an experimental implementation
 of sparse random addressing using a single router and a single web server at a single datacenter
