@@ -32,13 +32,14 @@ Abstract
    need-to-know secrecy and vetting within small, difficult-to-
    infiltrate trust-circle groups of subscribers, to limit attack
    surface and blast radius.  The intended result for would-be
-   attackers: High expense and no significant damage.  Implementations
-   of the solution proposed in this document accomplish this with
-   inexpensive Virtual Private Servers (VPS) without the cost, latency,
-   or single point of failure brittleness of an Internet that routes
-   traffic through a few massive third-party scrubbing systems.  This
-   document, and the author's implementation, focus on hardening web
-   servers, but the approach can be applied more generally.
+   attackers: High expense and no significant damage.  The author's
+   implementation of the solution proposed in this document accomplishes
+   this with twelve inexpensive Virtual Private Servers (VPS) without
+   the cost, latency, or single point of failure brittleness of an
+   Internet that routes traffic through a few massive third-party
+   scrubbing systems.  This document, and the author's implementation,
+   focus on hardening web servers, but the approach can be applied more
+   generally.
 
 About This Document
 
@@ -141,6 +142,29 @@ Table of Contents
    because the primary system is not being attacked.  The primary (BGP)
    system operates at lower cost, and the fallback system delivers an
    inferior but adequate user experience.
+
+   The author's implementation of the proposed solution uses twelve
+   inexpensive VPS and a single /36 address block for the primary
+   system.  If IPv6 Sparse Random Addressing is deployed at scale
+   globally, this will likely be done, not by individual content
+   creators, but by suppliers in a competitive market for such hosting
+   services.  The system is far more complex than just spinning up a web
+   server, and there are significant economies of scale, driven
+   primarily by attack mitigation: First, the need to stay one step
+   ahead of AI-driven attack technology is a fixed expense.  Second, for
+   given mitigation technology, scaling up the number of server clusters
+   makes the entire system more robust against attacks of a given
+   intensity.  Early entrants, such as the author, will initially have a
+   competitive advantage, but eventually the market will be dominated by
+   whoever best delivers the features that users demand, because the
+   economies of scale are not so great as to preserve a large supplier
+   with an inferior product.
+
+   If so, then implementing the proposed solution at scale globally will
+   not result in a cottage industry of a hundred thousand suppliers,
+   each using a /36 block.  The author's implementation alone, with its
+   single /36 block, could host a web site for each of the eight billion
+   people alive on the planet.
 
    Implementations of the proposed solution must offer compelling
    content to overcome significant friction to attract paying
