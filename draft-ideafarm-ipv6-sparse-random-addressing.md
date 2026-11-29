@@ -100,7 +100,8 @@ a subscriber trust-circle.  An attack on a subscriber trust circle only affects 
 when the fallback system isn't being used because the primary system is not being attacked.  The primary (BGP) system operates at
 lower cost, and the fallback system delivers an inferior but adequate user experience.
 
-The author's implementation of the proposed solution uses twelve inexpensive VPS and a single /36 address block for the primary system.  If
+The author's implementation of the proposed solution uses twelve inexpensive VPS and a single /36 address block for the primary system, including
+order fulfillment.  If
 IPv6 Sparse Random Addressing is deployed at scale globally, this will likely be done, not by individual content
 creators who would each need a /36 block, but by suppliers in a competitive market for such hosting services.  The system is far more complex than
 just spinning up a web server, and there are significant economies of scale, driven primarily by attack mitigation:
