@@ -1232,6 +1232,8 @@ only a single Adj-RIB-In, Loc-RIB, and FIB insertion and deletion across global 
 zero inter-AS path exploration, and zero RPKI repository or RPKI-to-Router (RTR) cache churn.  Rarely, with probability 0.02% (1/4096), a newly advertised
 /48 will have been withdrawn 84 seconds earlier. Under best practice Route Flap Damping (RFD) settings (RIPE-580), the probability of
 suppression is astronomically small. To eliminate the need to maintain and secretly communicate state, nothing is done to prevent such collisions.<a href="#section-2-2" class="pilcrow">¶</a></p>
+<p id="section-2-3">Deploying sparse random addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
+would place a new processing burden on the global BGP system, but that burden is optimized to be trivial.<a href="#section-2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="robustness-attack-surface-and-blast-radius">
@@ -1239,18 +1241,21 @@ suppression is astronomically small. To eliminate the need to maintain and secre
       <h2 id="name-robustness-attack-surface-a">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-robustness-attack-surface-a" class="section-name selfRef">Robustness, Attack Surface, and Blast Radius</a>
       </h2>
-<p id="section-3-1">Secured connections are supported by using a specially designed Domain Name System (DNS) zone server that authenticates the
+<p id="section-3-1">The objective in randomizing the prefix is to exploit asymmetries that put a Distributed Denial of Service (DDoS) attacker and his botnet
+at a disadvantage.  In the author's implementation, this is done by withdrawing the eldest prefix and advertising a new prefix every 84 seconds,
+with each prefix being advertised for 22.4 minutes.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-2">Secured connections are supported by using a specially designed Domain Name System (DNS) zone server that authenticates the
 server's domain without allowing peers to query it to discover the secret IPv6 addresses being used.  Would-be attackers
 can discover full addresses by sniffing a subscriber's wire, and can discover prefixes by monitoring the DFZ prefix space.
 During a significant attack on the primary system, all BGP routes are withdrawn, and the client programs switch to using
 secret prefixes that an attacker can discover only by sniffing a subscriber's wire.  This level of address secrecy is made
-possible for both the primary and the fallback systems by the use of time-based shared secrets to calculate prefixes and IID's.<a href="#section-3-1" class="pilcrow">¶</a></p>
-<p id="section-3-2">The combination of the two orthogonal systems is largely redundant, with each system, by standing ready to step in, serving
+possible for both the primary and the fallback systems by the use of time-based shared secrets to calculate prefixes and IID's.<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-3">The combination of the two orthogonal systems is largely redundant, with each system, by standing ready to step in, serving
 to discourage an attack on the other system.  An attacker who is able to monitor BGP knows that an expensive, vigorous attack
 on advertised prefixes will merely result in clients switching to the fallback system, which can only be attacked by infiltrating
 a subscriber trust-circle.  An attack on a subscriber trust circle only affects a few subscribers, and has no effect at all
 when the fallback system isn't being used because the primary system is not being attacked.  The primary (BGP) system operates at
-lower cost, and the fallback system delivers an inferior but adequate user experience.<a href="#section-3-2" class="pilcrow">¶</a></p>
+lower cost, and the fallback system delivers an inferior but adequate user experience.<a href="#section-3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="likely-number-of-implementations-web-hosting-providers-and-total-available-market-tam">
@@ -1352,15 +1357,9 @@ require prefixes shorter than /48.  So sparse random addressing would not, long 
 address exhaustion concern.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <p id="section-6-2">Explosive growth of the DFZ prefix space, not address exhaustion, will likely be what constrains
 use of the vast IPv6 address space.  Even if prefixes longer than 48 bits are dropped, that leaves up
-to 281 trillion prefixes requiring global routability.  Sparse random addressing "theoretically" does
-not increase the number of prefixes advertised, but in practice it will, because multiple prefixes must
-be advertised at the same time, which will increase the number of prefixes in the
-DFZ prefix space. As discussed below, the objective in randomizing the prefix is to
-exploit asymmetries that put a Distributed Denial of Service (DDoS) attacker and his botnet at a disadvantage.  In the experimental
-implementation described below, this is done by withdrawing the eldest prefix and advertising a new prefix every 84 seconds,
-with each prefix being advertised for 22.4 minutes.  Deploying sparse random
-addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
-would place a new processing burden on the global BGP system.<a href="#section-6-2" class="pilcrow">¶</a></p>
+to 281 trillion prefixes requiring global routability.  Sparse random addressing does not necessarily
+increase the number of prefixes advertised, but an implementation that uses secret prefixes will, because multiple prefixes must
+be advertised and rotated, which will increase the number of prefixes in the DFZ prefix space.<a href="#section-6-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="a-new-opportunity-and-costbenefit-decision">
