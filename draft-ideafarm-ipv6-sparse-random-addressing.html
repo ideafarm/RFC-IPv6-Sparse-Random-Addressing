@@ -1186,13 +1186,16 @@ to inflict harm. This document focuses on providing hardened web hosting, but se
             <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-enforcement-of-sparseness" class="internal xref">Enforcement of Sparseness</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.12.1"><a href="#section-12" class="auto internal xref">12</a>. <a href="#name-normative-references" class="internal xref">Normative References</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1391,7 +1394,14 @@ appear in all capitals, as shown here.<a href="#section-8-1" class="pilcrow">¶<
       <h2 id="name-security-considerations">
 <a href="#section-9" class="section-number selfRef">9. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-9-1">[TODO Security]<a href="#section-9-1" class="pilcrow">¶</a></p>
+<p id="section-9-1">Securing the Internet against emerging AI-enhanced threats will require "one for all, all for one" community
+thinking.  The most effective way to secure any component of the Internet is to just turn it off, but, of
+course, that doesn't optimize the big picture.  The use of sparse random secret IPv6 addresses is a novel
+idea, and network engineers exhausted from continually "fighting fires" to keep their little pieces of the
+current Internet running might not have the capacity for caring about the big picture.  But, as any firefighter
+will tell you, extinguishing a fire requires big picture thinking.  In the big picture, establishing
+accountability and the rule of law within the global Internet will rid us all of the arsonists who keep
+us so busy, and IPv6 Sparse Random Secret Addressing will do that.<a href="#section-9-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana-considerations">
@@ -1416,10 +1426,48 @@ entries for destinations in this block, routers <span class="bcp14">SHALL</span>
 specified in this document.<a href="#section-10-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="sec-normative-references">
+<div id="enforcement-of-sparseness">
 <section id="section-11">
+      <h2 id="name-enforcement-of-sparseness">
+<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-enforcement-of-sparseness" class="section-name selfRef">Enforcement of Sparseness</a>
+      </h2>
+<p id="section-11-1">Reserving a block of addresses for IPv6 Sparse Random Secret Addressing would enable the global routing
+of prefixes longer than /48 while continuing to constrain growth of the DFZ prefix space.  One simple
+algorithm for enforcing sparseness in the reserved block would be to globally route a prefix of any
+length up to /120 but to require each prefix to be nibble-wise unique, byte-wise unique, or word-wise unique.  For example, if
+the prefix<a href="#section-11-1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-11-2">
+<pre>
+1111:2222:3333:4444:5555:6666:7777::/112
+</pre><a href="#section-11-2" class="pilcrow">¶</a>
+</div>
+<p id="section-11-3">is advertised, then nibble-wise uniqueness would bar advertisement of any other prefix beginning with<a href="#section-11-3" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-11-4">
+<pre>
+1111:2222:3333:4444:5555:6666:777::/108
+</pre><a href="#section-11-4" class="pilcrow">¶</a>
+</div>
+<p id="section-11-5">and byte-wise uniqueness would bar advertisement of any other prefix beginning with<a href="#section-11-5" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-11-6">
+<pre>
+1111:2222:3333:4444:5555:6666:77::/104
+</pre><a href="#section-11-6" class="pilcrow">¶</a>
+</div>
+<p id="section-11-7">and word-wise uniqueness would bar advertisement of any other prefix beginning with<a href="#section-11-7" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-11-8">
+<pre>
+1111:2222:3333:4444:5555:6666::/96
+</pre><a href="#section-11-8" class="pilcrow">¶</a>
+</div>
+<p id="section-11-9">There is no benefit from reserving a block of addresses unless longer addresses are given global routability
+within the block, and this <span class="bcp14">SHOULD NOT</span> be done without enforcing sparseness in a standard way.  Further
+discussion is warranted.<a href="#section-11-9" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="sec-normative-references">
+<section id="section-12">
       <h2 id="name-normative-references">
-<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<a href="#section-12" class="section-number selfRef">12. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
       </h2>
 <dl class="references">
 <dt id="RFC2119">[RFC2119]</dt>
