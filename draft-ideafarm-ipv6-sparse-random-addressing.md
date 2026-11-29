@@ -94,7 +94,7 @@ secret prefixes that an attacker can discover only by sniffing a subscriber's wi
 possible for both the primary and the fallback systems by the use of time-based shared secrets to calculate prefixes and IID's.
 
 The combination of the two orthogonal systems is largely redundant, with each system, by standing ready to step in, serving
-to discourage the attack of the other system.  An attacker who is able to monitor BGP knows that an expensive, vigorous attack
+to discourage an attack on the other system.  An attacker who is able to monitor BGP knows that an expensive, vigorous attack
 on advertised prefixes will merely result in clients switching to the fallback system, which can only be attacked by infiltrating
 a subscriber trust-circle.  An attack on a subscriber trust circle only affects a few subscribers, and has no effect at all
 when the fallback system isn't being used because the primary system is not being attacked.  The primary (BGP) system operates at
