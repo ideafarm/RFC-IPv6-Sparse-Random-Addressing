@@ -121,7 +121,7 @@ Table of Contents
    The fallback system does not use a BGP peer.  The primary system
    impacts BGP as follows.  Every 84 seconds, a new /48 prefix is
    randomly selected from a /36 block that is authenticated with
-   Resource Public Key Infrastructure (RKPI), with a single Route Origin
+   Resource Public Key Infrastructure (RPKI), with a single Route Origin
    Authorization (ROA) that specifies the /36 and authorizes prefixes up
    to /48.  The new /48 is advertised, and, after 16 intervals (22.4
    minutes), is withdrawn, maintaining a steady-state footprint of 16
@@ -140,12 +140,12 @@ Table of Contents
    incurs only a single Adj-RIB-In, Loc-RIB, and FIB insertion and
    deletion across global DFZ routers, generating zero cross-prefix
    route recalculation, zero inter-AS path exploration, and zero RPKI
-   repository or RTR cache churn.  Rarely, with probability 0.02%
-   (1/4096), a newly advertised /48 will have been withdrawn 84 seconds
-   earlier.  Under best practice Route Flap Damping (RFD) settings
-   (RIPE-580), the probability of suppression is astronomically small.
-   To eliminate the need to maintain and secretly communicate state,
-   nothing is done to prevent such collisions.
+   repository or RPKI-to-Router (RTR) cache churn.  Rarely, with
+   probability 0.02% (1/4096), a newly advertised /48 will have been
+   withdrawn 84 seconds earlier.  Under best practice Route Flap Damping
+   (RFD) settings (RIPE-580), the probability of suppression is
+   astronomically small.  To eliminate the need to maintain and secretly
+   communicate state, nothing is done to prevent such collisions.
 
    Secured connections are supported by using a specially designed
    Domain Name System (DNS) zone server that authenticates the server's
