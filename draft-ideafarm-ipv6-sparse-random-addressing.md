@@ -166,8 +166,8 @@ not increase the number of prefixes advertised, but in practice it will, because
 be advertised at the same time, which will increase the number of prefixes in the
 global routing table. As discussed below, the objective in randomizing the prefix is to
 exploit asymmetries that put a Distributed Denial of Service (DDoS) attacker and his botnet at a disadvantage.  In the experimental
-implementation described below, this is done by withdrawing the eldest prefix and advertising a new prefix approximately
-once each minute, with each prefix being advertised for about 15 minutes.  Deploying sparse random
+implementation described below, this is done by withdrawing the eldest prefix and advertising a new prefix every 84 seconds,
+with each prefix being advertised for 22.4 minutes.  Deploying sparse random
 addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message once
 each minute, would place a new processing burden on the global BGP system.
 
