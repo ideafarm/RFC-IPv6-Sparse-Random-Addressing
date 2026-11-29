@@ -36,6 +36,7 @@ informative:
 
 ...
 
+
 --- abstract
 
 This document discusses how "sparse random addressing" can use the vast 128-bit IPv6 address space
@@ -58,12 +59,12 @@ hardening web servers, but the approach can be applied more generally.
 
 --- middle
 
-# Introduction
+# Target Audience, Problem, Solution
 
 This document is written primarily for network architects deploying the Border Gateway Protocol (BGP) who
 see the need to harden the global Internet against Artificial Intelligence (AI)-assisted attacks on servers, yet must ensure
 that such hardening is done at a reasonable operational and capital cost and in a way that does not degrade routing stability when deployed
-at scale. BGP convergence must not be destabilized, and the size of the global routing table, along with the cost of
+at scale. BGP convergence must not be destabilized, and the size of the DFZ prefix space, along with the cost of
 carrier-grade forwarding hardware and energy, must not rise unreasonably relative to the benefits gained.
 
 The proposed solution is intended to deprive would-be attackers of both ability and incentive, or even to invert the
@@ -71,7 +72,7 @@ attacker's payoff matrix, while adding only trivial computational, memory, and b
 Deterrence is achieved by combining (1) a hardened primary system, (2) an orthogonally hardened fallback system, and (3) operational and user
 norms in which occasional outages reinforce collective threat awareness and galvanize defensive vigilance.
 
-# 
+# Global BGP Control Plane Load
 
 The fallback system does not use a BGP peer.  The primary system impacts BGP as follows.  Every 84 seconds, a new /48 prefix is randomly
 selected from a /36 block that is authenticated with Resource Public Key Infrastructure (RPKI), with a single Route Origin
@@ -88,9 +89,11 @@ zero inter-AS path exploration, and zero RPKI repository or RPKI-to-Router (RTR)
 /48 will have been withdrawn 84 seconds earlier. Under best practice Route Flap Damping (RFD) settings (RIPE-580), the probability of
 suppression is astronomically small. To eliminate the need to maintain and secretly communicate state, nothing is done to prevent such collisions.
 
+# Robustness, Attack Surface, and Blast Radius
+
 Secured connections are supported by using a specially designed Domain Name System (DNS) zone server that authenticates the
 server's domain without allowing peers to query it to discover the secret IPv6 addresses being used.  Would-be attackers
-can discover full addresses by sniffing a subscriber's wire, and can discover prefixes by monitoring the BGP routing table.
+can discover full addresses by sniffing a subscriber's wire, and can discover prefixes by monitoring the DFZ prefix space.
 During a significant attack on the primary system, all BGP routes are withdrawn, and the client programs switch to using
 secret prefixes that an attacker can discover only by sniffing a subscriber's wire.  This level of address secrecy is made
 possible for both the primary and the fallback systems by the use of time-based shared secrets to calculate prefixes and IID's.
@@ -101,6 +104,8 @@ on advertised prefixes will merely result in clients switching to the fallback s
 a subscriber trust-circle.  An attack on a subscriber trust circle only affects a few subscribers, and has no effect at all
 when the fallback system isn't being used because the primary system is not being attacked.  The primary (BGP) system operates at
 lower cost, and the fallback system delivers an inferior but adequate user experience.
+
+# Likely Number of Implementations (Web Hosting providers) and Total Available Market (TAM)
 
 The author's implementation of the proposed solution uses twelve inexpensive VPS and a single /36 address block for the primary system, including
 order fulfillment.  If
@@ -129,6 +134,8 @@ processor's automated identity and liveness verification system.  Each accepted 
 is subject to civil and criminal jurisdiction, and must also establish trustworthiness by participating in a small trust-circle group of
 subscribers.  But once granted access and accepted as trustworthy, subscribers enjoy a social experience that is quite
 unlike anything possible on the conventional, unauthenticated, open-access WWW.
+
+# Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses
 
 The IPv6 address space is vast.  For example, it contains 68 billion prefixes that are 36 bits long,
 so every human being alive today could be given a /36 prefix for his or her exclusive use for life,
@@ -177,6 +184,8 @@ incentive for bad actors to attack, the system is designed to detect any signifi
 to immediately withdraw all /48 prefixes for several hours and to fall back to an alternative system that
 provides reduced but adequate functionality.
 
+# Address Exhaustion and Expansion of the DFZ Prefix Space
+
 Using the vast IPv6 address space in this way consumes orders of magnitude more addresses, so such
 applications revive address exhaustion concerns.  Fortunately, these concerns are mitigated by two
 facts.  First, the space is so vast that, even with current routing practice, every person on the
@@ -185,46 +194,33 @@ blocks (blocks that use a 48 bit prefix), since 12 bits are available for random
 the prefix.  Second, the RIR's can reserve a portion of the address space for sparse random
 addressing in a way that permits routers to enforce a requirement that routes in that space are
 sparse.  This would enable routers to treat much longer prefixes as globally routable in that
-space.  (In that space, the number of routes in the global routing table would be constrained by
+space.  (In that space, the number of routes in the DFZ prefix space would be constrained by
 enforced sparseness rather than prefix length.)  It might take several years for such prefixes
 to become reliably routable, but after that transition, sparse random addressing would no longer
 require prefixes shorter than /48.  So sparse random addressing would not, long term, create an
 address exhaustion concern.
 
-Explosive growth of the global routing table, not address exhaustion, will likely be what constrains
+Explosive growth of the DFZ prefix space, not address exhaustion, will likely be what constrains
 use of the vast IPv6 address space.  Even if prefixes longer than 48 bits are dropped, that leaves up
 to 281 trillion prefixes requiring global routability.  Sparse random addressing "theoretically" does
 not increase the number of prefixes advertised, but in practice it will, because multiple prefixes must
 be advertised at the same time, which will increase the number of prefixes in the
-global routing table. As discussed below, the objective in randomizing the prefix is to
+DFZ prefix space. As discussed below, the objective in randomizing the prefix is to
 exploit asymmetries that put a Distributed Denial of Service (DDoS) attacker and his botnet at a disadvantage.  In the experimental
 implementation described below, this is done by withdrawing the eldest prefix and advertising a new prefix every 84 seconds,
 with each prefix being advertised for 22.4 minutes.  Deploying sparse random
 addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
 would place a new processing burden on the global BGP system.
 
-This document is a working draft that presents the current status of an experimental implementation
-of sparse random addressing using a single router and a single web server at a single datacenter
-to serve a simple paid-access website.  The initial objective is to get it all to work, and then to
-assess robustness.  (Can it effectively withstand a DDoS attack?)  This document will specify the
-experimental system in enough detail to enable others to replicate the experiment, using the same
-proprietary open source software.  In this initial phase, the focus will be to find out whether
-it is possible for a well funded and motivated DDoS attacker to bring down the experimental website.
+# A New Opportunity and Cost/Benefit Decision
 
-The next research objective will be to quantify the resource impact that the deployment of such
-systems will have on the global BGP and routing system.  If the benefits of defeating DDoS attacks
-and of facilitating paid-access websites are significant, the Internet community can then discuss
-what level of incremental processing cost it is willing to bear, in the form of more expensive
-routers and higher energy consumption, to obtain those benefits.
+The proposed solution could defeat Distributed Denial of Service (DDoS) attacks, create paid-access websites,
+create accountability, and establish the rule of law on the Internet.  Sparse Random Addressing,
+which can only be done with IPv6, just might become the "killer app" that drives universal migration to IPv6.
 
-At this early stage, this approach appears to promise to give the Internet community the "upper hand"
-in its battle against bad actors who use botnets to attack servers, and sparse random addressing,
-which can only be done with IPv6, just might be the "killer app" that could finally drive universal
-migration to IPv6.
-
-
-
-
+If these benefits are viewed as significant, the Internet community can then discuss what level of incremental
+processing cost it is willing to bear, in the form of more expensive routers and higher energy consumption, to
+obtain those benefits.
 
 
 # Conventions and Definitions
@@ -253,7 +249,7 @@ Globally Reachable: TRUE
 Reserved-by-Protocol: TRUE
 
 Required IP compliant processing:  External BGP peers SHALL NOT drop routes for prefixes within this
-block based upon prefix lengths from /0 through /128.  To limit the number of global routing table
+block based upon prefix lengths from /0 through /128.  To limit the number of DFZ prefix space
 entries for destinations in this block, routers SHALL enforce sparseness, using any of the algorithms
 specified in this document.
 
