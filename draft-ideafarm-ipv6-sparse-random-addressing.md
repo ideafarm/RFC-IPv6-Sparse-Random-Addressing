@@ -109,7 +109,7 @@ lower cost, and the fallback system delivers an inferior but adequate user exper
 
 The author's implementation of the proposed solution uses twelve inexpensive VPS and a single /36 address block for the primary system, including
 order fulfillment.  If
-IPv6 Sparse Random Addressing is deployed at scale globally, this will likely be done, not by individual content
+IPv6 Sparse Random Secret Addressing is deployed at scale globally, this will likely be done, not by individual content
 creators who would each need a /36 block, but by suppliers in a competitive market for such hosting services.  The system is far more complex than
 just spinning up a web server, and there are significant economies of scale, driven primarily by attack mitigation:
 First, the need to stay one step ahead of AI-driven attack technology is a fixed expense.  Second, for given mitigation
@@ -207,7 +207,7 @@ be advertised and rotated, which will increase the number of prefixes in the DFZ
 # A New Opportunity and Cost/Benefit Decision
 
 The proposed solution defeats Distributed Denial of Service (DDoS) attacks, facilitates paid-access websites,
-and creates accountability to establish the rule of law on the Internet.  Sparse Random Addressing,
+and creates accountability to establish the rule of law on the Internet.  Sparse Random Secret Addressing,
 which can only be done with IPv6, is the "killer app" that will drive universal migration to IPv6.
 
 If these benefits are viewed as significant, the Internet community can then discuss what level of incremental
@@ -236,7 +236,7 @@ us so busy, and IPv6 Sparse Random Secret Addressing will do that.
 This document proposes that a /16 block be reserved for sparse random addressing:
 
 Block: 2003::/16
-Name: Sparse Random Addressing
+Name: Sparse Random Secret Addressing
 RFC: [This document]
 Allocation Date: [TBD]
 Termination Date: N/A
@@ -286,7 +286,7 @@ discussion is warranted.
 {:numbered="false"}
 
 The author thanks the ARIN Regional Internet Registry for providing the IPv6 /36 block
-used in the author's production implementation of IPv6 Sparse Random Addressing.
+used in the author's production implementation of IPv6 Sparse Random Secret Addressing.
 
 This document was formatted and uploaded to the IETF Datatracker database using the wonderful automation
 tool created by Martin Thomson, available at https://github.com/martinthomson/internet-draft-template .
