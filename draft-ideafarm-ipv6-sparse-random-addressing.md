@@ -163,7 +163,7 @@ Explosive growth of the global routing table, not address exhaustion, will likel
 use of the vast IPv6 address space.  Even if prefixes longer than 48 bits are dropped, that leaves up
 to 281 trillion prefixes requiring global routability.  Sparse random addressing "theoretically" does
 not increase the number of prefixes advertised, but in practice it will, because multiple prefixes must
-be advertised at the same time, which will increase the number of prefixes (but not routes) in the
+be advertised at the same time, which will increase the number of prefixes in the
 global routing table. As discussed below, the objective in randomizing the prefix is to
 exploit asymmetries that put a Distributed Denial of Service (DDoS) attacker and his botnet at a disadvantage.  In the experimental
 implementation described below, this is done by withdrawing the eldest prefix and advertising a new prefix approximately
