@@ -72,7 +72,7 @@ Deterrence is achieved by combining (1) a hardened primary system, (2) an orthog
 norms in which occasional outages reinforce collective threat awareness and galvanize defensive vigilance.
 
 The fallback system does not use a BGP peer.  The primary system impacts BGP as follows.  Every 84 seconds, a new /48 prefix is randomly
-selected from a /36 block that is authenticated with Resource Public Key Infrastructure (RKPI), with a single Route Origin
+selected from a /36 block that is authenticated with Resource Public Key Infrastructure (RPKI), with a single Route Origin
 Authorization (ROA) that specifies the /36 and authorizes prefixes up to /48.  The new /48 is advertised, and, after 16 intervals
 (22.4 minutes), is withdrawn, maintaining a steady-state footprint of 16 active /48 routes.  The rhythm of BGP updates is constant
 like the ticking of a clock, except that all prefixes are withdrawn for several hours if a major volumetric attack is detected,
@@ -82,7 +82,7 @@ Each /48 is a single-homed, unicast, non-transit leaf prefix entering the global
 The announcement of each /48, and scheduled withdrawal 22.4 minutes later, is completely isolated to that Network Layer Reachability
 Information (NLRI) and does not trigger BGP path exploration, multihomed tie-breaking, or RPKI cache churn.  Each lifecycle event incurs
 only a single Adj-RIB-In, Loc-RIB, and FIB insertion and deletion across global DFZ routers, generating zero cross-prefix route recalculation,
-zero inter-AS path exploration, and zero RPKI repository or RTR cache churn.  Rarely, with probability 0.02% (1/4096), a newly advertised
+zero inter-AS path exploration, and zero RPKI repository or RPKI-to-Router (RTR) cache churn.  Rarely, with probability 0.02% (1/4096), a newly advertised
 /48 will have been withdrawn 84 seconds earlier. Under best practice Route Flap Damping (RFD) settings (RIPE-580), the probability of
 suppression is astronomically small. To eliminate the need to maintain and secretly communicate state, nothing is done to prevent such collisions.
 
