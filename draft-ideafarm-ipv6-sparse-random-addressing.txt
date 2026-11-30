@@ -313,7 +313,7 @@ Table of Contents
    know, make possible temporary secrecy even of routable prefixes.
    This secrecy cuts the Gordian Knot of how to enable decentralized,
    in-the-clear routing of a packet from a sender to a recipient without
-   revealing the recipient's address, or even prefix.
+   exposing the recipient's address or prefix to attack.
 
    This document proposes that portions of an IPv6 address be used as
    time-based passwords.  Time-based passwords have become widely used
