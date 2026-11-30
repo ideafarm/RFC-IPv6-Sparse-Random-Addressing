@@ -330,7 +330,7 @@ and word-wise uniqueness would bar advertisement of any other prefix beginning w
 
     1111:2222:3333:4444:5555:6666::/96
 
-The algorithm chosen should be simple to enforce and should allow any address X to be routable, but for each
+The algorithm chosen SHOULD be simple to enforce and SHOULD allow any address X to be routable, but for each
 address X that is routable, N easily identified addresses nearby become unroutable, where "nearby" means within the same
 delegation block.  The proposed schemes above would be implemented using modulo arithmetic.
 
