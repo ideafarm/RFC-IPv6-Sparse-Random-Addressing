@@ -52,6 +52,7 @@ to inflict harm. This document focuses on providing hardened web hosting, but se
 
 --- middle
 
+
 # Target Audience, Problem, Solution
 
 This document is written primarily for network architects deploying the Border Gateway Protocol (BGP) who
@@ -64,6 +65,7 @@ The proposed solution deprives would-be attackers of both ability and incentive,
 attacker's payoff matrix, while adding only trivial computational, memory, and bandwidth burden to the global BGP control plane.
 Deterrence is achieved by combining (1) a hardened primary system, (2) an orthogonally hardened fallback system, and (3) operational and user
 norms in which occasional outages reinforce collective threat awareness and galvanize defensive vigilance.
+
 
 # Global BGP Control Plane Load
 
@@ -85,6 +87,7 @@ suppression is astronomically small. To eliminate the need to maintain and secre
 Deploying sparse random addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
 would place a new processing burden on the global BGP system, but that burden is optimized to be trivial.
 
+
 # Robustness, Attack Surface, and Blast Radius
 
 The objective in randomizing the prefix is to exploit asymmetries that put a Distributed Denial of Service (DDoS) attacker and his botnet
@@ -104,6 +107,39 @@ on advertised prefixes will merely result in clients switching to the fallback s
 a subscriber trust-circle.  An attack on a subscriber trust circle only affects a few subscribers, and has no effect at all
 when the fallback system isn't being used because the primary system is not being attacked.  The primary (BGP) system operates at
 lower cost, and the fallback system delivers an inferior but adequate user experience.
+
+
+# Limitations
+
+Each subscriber's client program uses a secret IPv6 address to communicate with the web server.  Although the prefix will
+likely be routable over a 22.4 minute period, the client is authorized to use that address for no more, and typically much less,
+than 84 seconds.  During a carpet bombing attack on the prefix, the client might only be able to use the address for a few
+seconds.  For such communication to occur at all, client and server must agree on what time it is, within a few seconds.  So the
+proposed solution, as implemented by the author, is only suitable for basic, stateless web hosting that establishes a new
+connection for each request.  All applications, including those other than web hosting, must be able to accommodate frequent IPv6 address changes that
+typically change predictably but can change unpredictably during an attack or otherwise.
+
+Migration of existing content, even simple static Hypertext Markup Language (HTML) pages, is not trivial.  The HREF attribute of all anchors must
+specify "[::1]", since the client key program functions as a proxy server.  The browser's "Back" and "Next" buttons are not useable, so the
+content must provide "Back" and "Next" buttons.  The author's implementation includes a content generation system that handles
+these issues and also imposes a standard, simple, mostly plain text page format.  Migration to the author's implementation would require a complete
+rewrite.
+
+
+# Export Restrictions ; Military, Dual-use, and Critical Infrastructure Applications
+
+The original published draft of this document placed "IPv6 Sparse Random Addressing" into the public domain on January 16, 2026.
+The author's implementation is protected by trade secret law.  That implementation uses a custom C++ programming environment
+that is also a trade secret.  Neither this document nor any of the trade secret software uses technology that is subject to
+Export Administration Regulations (EAR). (US 15 eCFR 734.7-8, 15 eCFR Part 774)
+
+IPv6 Sparse Random Secret Addressing is dual-use technology with military and critical infrastructure applications.
+The author's implementation will, at least not initially, be suitable for high-stakes applications, including applications
+for which a processing failure could lead to loss of life or property.
+
+The author personally developed both the concepts presented in this document and every line of the trade secret
+code used in his implementation, and this was done solely at his own expense over a 35 year period.
+
 
 # Likely Number of Implementations (Web Hosting providers) and Total Available Market (TAM)
 
@@ -136,6 +172,7 @@ processor's automated identity and liveness verification system.  Each accepted 
 is subject to civil and criminal jurisdiction, and must also establish trustworthiness by participating in a small trust-circle group of
 subscribers.  But once granted access and accepted as trustworthy, subscribers enjoy a social experience that is quite
 unlike anything possible on the conventional, unauthenticated, open-access WWW.
+
 
 # Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses
 
@@ -188,6 +225,7 @@ incentive for bad actors to attack, the system is designed to detect any signifi
 to immediately withdraw all /48 prefixes for several hours and to fall back to an alternative system that
 provides reduced but adequate functionality.
 
+
 # Address Exhaustion and Expansion of the DFZ Prefix Space
 
 Using the vast IPv6 address space in this way consumes orders of magnitude more addresses, so such
@@ -209,6 +247,7 @@ use of the vast IPv6 address space.  Even if prefixes longer than 48 bits are dr
 to 281 trillion prefixes requiring global routability.  Sparse random addressing does not necessarily
 increase the number of prefixes advertised, but an implementation that uses secret prefixes will, because multiple prefixes must
 be advertised and rotated, which will increase the number of prefixes in the DFZ prefix space.
+
 
 # A New Opportunity and Cost/Benefit Decision
 
@@ -246,6 +285,7 @@ will tell you, extinguishing a fire requires big picture thinking.  In the big p
 accountability and the rule of law within the global Internet will rid us all of the arsonists who keep
 us so busy, and IPv6 Sparse Random Secret Addressing will do that.  If in the big picture the benefits outweigh
 the costs, then it would be "penny wise and pound foolish" to fail to make the necessary accommodations.
+
 
 # IANA Considerations
 
