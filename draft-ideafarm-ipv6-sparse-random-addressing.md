@@ -91,7 +91,7 @@ would place a new processing burden on the global BGP system, but that burden is
 # Robustness, Attack Surface, and Blast Radius
 
 The objective in randomizing the prefix is to exploit asymmetries that put a Distributed Denial of Service (DDoS) attacker's botnet
-at a disadvantage.  In the author's implementation, this is done by withdrawing the eldest prefix and advertising a new prefix every 84 seconds,
+at a disadvantage.  In the experimental production implementation, this is done by withdrawing the eldest prefix and advertising a new prefix every 84 seconds,
 with each prefix being advertised for 22.4 minutes.
 
 Secured connections are supported by using a specially designed Domain Name System (DNS) zone server that authenticates the
@@ -115,50 +115,50 @@ Each subscriber's client program uses a secret IPv6 address to communicate with 
 likely be routable over a 22.4 minute period, the client is authorized to use that address for no more, and typically much less,
 than 84 seconds.  During a carpet bombing attack on the prefix, the client might only be able to use the address for a few
 seconds.  For such communication to occur at all, client and server must agree on what time it is, within a few seconds.  So the
-proposed solution, as implemented by the author, is only suitable for basic, stateless web hosting that establishes a new
+proposed solution, and particularly the experimental production implementation, is only suitable for basic, stateless web hosting that establishes a new
 connection for each request.  All applications, including those other than web hosting, must be able to accommodate frequent IPv6 address changes that
 typically change predictably but can change unpredictably during an attack or otherwise.
 
 Migration of existing content, even simple static Hypertext Markup Language (HTML) pages, is not trivial.  The HREF attribute of all anchors must
 specify "[::1]", since the client key program functions as a proxy server.  The browser's "Back" and "Next" buttons are not useable, so the
-content must provide "Back" and "Next" buttons.  The author's implementation includes a content generation system that handles
-these issues and also imposes a standard, simple, mostly plain text page format.  Migration to the author's implementation always requires a complete
+content must provide "Back" and "Next" buttons.  The experimental production implementation includes a content generation system that handles
+these issues and also imposes a standard, simple, mostly plain text page format.  Migration to the experimental production implementation always requires a complete
 rewrite.
 
 
 # Export Restrictions ; Military, Dual-use, and Critical Infrastructure Applications
 
 The original published draft of this document placed "IPv6 Sparse Random Addressing" into the public domain on January 16, 2026.
-The author's implementation is protected by trade secret law.  That implementation uses a custom C++ programming environment
+The experimental production implementation is protected by trade secret law.  That implementation uses a custom C++ programming environment
 that is also a trade secret.  Neither this document nor any of the trade secret software uses technology that is subject to
 Export Administration Regulations (EAR). (US 15 eCFR 734.7-8, 15 eCFR Part 774)
 
 IPv6 Sparse Random Secret Addressing is dual-use technology with military and critical infrastructure applications.
-The author's implementation will not, at least initially, be suitable for high-stakes applications, including applications
+The experimental production implementation will not, at least initially, be suitable for high-stakes applications, including applications
 for which a processing failure could lead to loss of life or property.
 
-The author personally developed the concepts presented in this document and every line of the trade secret
-code, and this was done solely at the author's own expense over a 35 year period.
+The author personally developed the concepts presented in this document, as well as every line of the trade secret
+code, and this was done solely at own expense over a 35 year period.
 
 
 # Likely Number of Implementations (Web Hosting providers) and Total Available Market (TAM)
 
-The author's implementation of the proposed solution uses twelve inexpensive VPS and a single /36 address block for the primary system, including
+The experimental production implementation of the proposed solution uses twelve inexpensive VPS and a single /36 address block for the primary system, including
 order fulfillment.  If
 IPv6 Sparse Random Secret Addressing is deployed at scale globally, this will likely be done, not by individual content
 creators who would each need a /36 block, but by suppliers in a competitive market for such hosting services.  The system is far more complex than
 just spinning up a web server, and there are significant economies of scale, driven primarily by attack mitigation:
 First, the need to stay one step ahead of AI-driven attack technology is a fixed expense.  Second, for given mitigation
 technology, scaling up the number of server clusters makes the entire system more robust against attacks of a given
-intensity.  Early entrants, such as the author, will initially have a competitive advantage, but eventually the
+intensity.  Early entrants, such as the experimental production implementation, will initially have a competitive advantage, but eventually the
 market will be dominated by whoever best delivers the features that users demand, because the economies of scale are
 not so great as to preserve a large supplier with an inferior product.
 
 If so, then implementing the proposed solution at scale globally will not result in a cottage industry of a hundred thousand
-suppliers, each using a /36 block.  A beefed up scaling of the author's implementation, using its single /36 block, could single-handedly host a web site for each of
+suppliers, each using a /36 block.  A beefed up scaling of the experimental production implementation, using its single /36 block, could single-handedly host a web site for each of
 the eight billion people alive on the planet, and also have every one of them as a subscriber.  For address exhaustion planning
 purposes, it might be reasonable to estimate that there won't be more than, say, 100 web hosting suppliers, each using a /36 block,
-competing with each other to deliver a better product than the product that the author launches the market with.
+competing with each other to deliver a better product than what the experimental production implementation delivers.
 
 Implementations of the proposed solution must offer compelling content to overcome significant friction to attract
 paying subscribers.  Consumers of the conventional World Wide Web (WWW) expect to access content anonymously, without
@@ -262,7 +262,7 @@ obtain those benefits.
 
 # Security Considerations
 
-The author is not aware of any scenario in which the use of secret IPv6 addresses creates an attack surface, or
+No scenario has been identified in which the use of secret IPv6 addresses creates an attack surface, or
 reduces the effectiveness of current mitigation technologies, for existing technologies.  Discussion is warranted.
 
 If adoption of the proposed solution is widespread and successful in hardening web hosting providers, there
@@ -350,8 +350,8 @@ discussion is warranted.
 # Acknowledgments
 {:numbered="false"}
 
-The author thanks the ARIN Regional Internet Registry for providing the IPv6 /36 block
-used in the author's production implementation of IPv6 Sparse Random Secret Addressing.
+Thanks to the ARIN Regional Internet Registry for providing the IPv6 /36 block
+used in the experimental production implementation of IPv6 Sparse Random Secret Addressing.
 
 This document was formatted and uploaded to the IETF Datatracker database using the wonderful automation
 tool created by Martin Thomson, available at https://github.com/martinthomson/internet-draft-template .
