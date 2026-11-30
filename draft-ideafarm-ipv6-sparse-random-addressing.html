@@ -1448,9 +1448,12 @@ the prefix<a href="#section-10-1" class="pilcrow">¶</a></p>
 1111:2222:3333:4444:5555:6666::/96
 </pre><a href="#section-10-8" class="pilcrow">¶</a>
 </div>
-<p id="section-10-9">There is no benefit from reserving a block of addresses unless longer addresses are given global routability
+<p id="section-10-9">The algorithm chosen should be simple to enforce and should allow any address X to be routable, but for each
+address X that is routable, N addresses nearby become unroutable, where "nearby" means within the same
+delegation block.<a href="#section-10-9" class="pilcrow">¶</a></p>
+<p id="section-10-10">There is no benefit from reserving a block of addresses unless longer addresses are given global routability
 within the block, and this <span class="bcp14">SHOULD NOT</span> be done without enforcing sparseness in a standard way.  Further
-discussion is warranted.<a href="#section-10-9" class="pilcrow">¶</a></p>
+discussion is warranted.<a href="#section-10-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="conventions-and-definitions">
