@@ -192,8 +192,8 @@ per device.
 The vastness of the IPv6 address space makes possible the use of secret addresses, and BGP propagation delay
 combined with time-based secrets that both client and server know, but that attackers do not know, make
 possible temporary secrecy even of routable prefixes.  This secrecy cuts the Gordian Knot of how to enable
-decentralized, in-the-clear routing of a packet from a sender to a recipient without revealing the recipient's
-address, or even prefix.
+decentralized, in-the-clear routing of a packet from a sender to a recipient without exposing the recipient's
+address or prefix to attack.
 
 This document proposes that portions of an IPv6 address be used as time-based passwords.  Time-based passwords have
 become widely used to provide "two factor authentication" when a user logs into a website.  In that application,
