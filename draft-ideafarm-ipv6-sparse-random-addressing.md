@@ -119,7 +119,7 @@ market will be dominated by whoever best delivers the features that users demand
 not so great as to preserve a large supplier with an inferior product.
 
 If so, then implementing the proposed solution at scale globally will not result in a cottage industry of a hundred thousand
-suppliers, each using a /36 block.  The author's implementation alone, with its single /36 block, could host a web site for each of
+suppliers, each using a /36 block.  A beefed up scaling of the author's implementation, using its single /36 block, could single-handedly host a web site for each of
 the eight billion people alive on the planet, and also have every one of them as a subscriber.  For address exhaustion planning
 purposes, it might be reasonable to estimate that there won't be more than, say, 100 web hosting suppliers, each using a /36 block,
 competing with each other to deliver a better product than the product that the author launches the market with.
