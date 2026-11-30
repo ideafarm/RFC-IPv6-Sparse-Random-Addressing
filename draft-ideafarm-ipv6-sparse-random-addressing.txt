@@ -231,40 +231,42 @@ Table of Contents
    processing failure could lead to loss of life or property.
 
    The author personally developed the concepts presented in this
-   document, as well as every line of the trade secret code, and this
-   was done solely at own expense over a 35 year period.
+   document, as well as every one of the 1/2 million lines of trade
+   secret code, and this was done solely at own expense over a 35 year
+   period.
 
 6.  Likely Number of Implementations (Web Hosting providers) and Total
     Available Market (TAM)
 
-   The author's implementation of the proposed solution uses twelve
-   inexpensive VPS and a single /36 address block for the primary
-   system, including order fulfillment.  If IPv6 Sparse Random Secret
-   Addressing is deployed at scale globally, this will likely be done,
-   not by individual content creators who would each need a /36 block,
-   but by suppliers in a competitive market for such hosting services.
-   The system is far more complex than just spinning up a web server,
-   and there are significant economies of scale, driven primarily by
-   attack mitigation: First, the need to stay one step ahead of AI-
-   driven attack technology is a fixed expense.  Second, for given
-   mitigation technology, scaling up the number of server clusters makes
-   the entire system more robust against attacks of a given intensity.
-   Early entrants, such as the author, will initially have a competitive
-   advantage, but eventually the market will be dominated by whoever
-   best delivers the features that users demand, because the economies
-   of scale are not so great as to preserve a large supplier with an
-   inferior product.
+   The experimental production implementation of the proposed solution
+   uses twelve inexpensive VPS and a single /36 address block for the
+   primary system, including order fulfillment.  If IPv6 Sparse Random
+   Secret Addressing is deployed at scale globally, this will likely be
+   done, not by individual content creators who would each need a /36
+   block, but by suppliers in a competitive market for such hosting
+   services.  The system is far more complex than just spinning up a web
+   server, and there are significant economies of scale, driven
+   primarily by attack mitigation: First, the need to stay one step
+   ahead of AI-driven attack technology is a fixed expense.  Second, for
+   given mitigation technology, scaling up the number of server clusters
+   makes the entire system more robust against attacks of a given
+   intensity.  Early entrants, such as the experimental production
+   implementation, will initially have a competitive advantage, but
+   eventually the market will be dominated by whoever best delivers the
+   features that users demand, because the economies of scale are not so
+   great as to preserve a large supplier with an inferior product.
 
    If so, then implementing the proposed solution at scale globally will
    not result in a cottage industry of a hundred thousand suppliers,
-   each using a /36 block.  A beefed up scaling of the author's
-   implementation, using its single /36 block, could single-handedly
-   host a web site for each of the eight billion people alive on the
-   planet, and also have every one of them as a subscriber.  For address
-   exhaustion planning purposes, it might be reasonable to estimate that
-   there won't be more than, say, 100 web hosting suppliers, each using
-   a /36 block, competing with each other to deliver a better product
-   than the product that the author launches the market with.
+   each using a /36 block.  A beefed up scaling of the experimental
+   production implementation, using its single /36 block, could single-
+   handedly host a web site for each of the eight billion people alive
+   on the planet, and also have every one of them as a subscriber.  For
+   address exhaustion planning purposes, it might be reasonable to
+   estimate that there won't be more than, say, 100 web hosting
+   suppliers, each using a /36 block, competing with each other to
+   deliver a better product than what the experimental production
+   implementation delivers.
 
    Implementations of the proposed solution must offer compelling
    content to overcome significant friction to attract paying
@@ -292,21 +294,21 @@ Table of Contents
 
    The IPv6 address space is vast.  For example, it contains 68 billion
    prefixes that are 36 bits long, so every human being alive today
-   could be given a /36 prefix for his or her exclusive use for life,
-   and this policy could continue indefinitely without ever consuming
-   more than a small fraction of the available address space.  Yet all
-   of the Tier-1 networking providers and all of the Regional Internet
-   Registries still operate as if addresses are scarce and that each
-   device should only have a single, unchanging, published, address.
-   For example, ARIN's IPv6 block assignment policy requires that an
-   applicant must have multiple physical locations to obtain a prefix
-   shorter than the minimum prefix length (48 bits) that is globally
-   routable, and that the length of the prefix granted will depend upon
-   the number of physical locations such that each location is only
-   given a single routable prefix.  The policy neither contemplates nor
-   provides for using the vast IPv6 address space in any manner other
-   than the way that IPv4 addresses have been used for a half century,
-   one unchanging public address per device.
+   could be given a /36 prefix for exclusive use for life, and this
+   policy could continue indefinitely without ever consuming more than a
+   small fraction of the available address space.  Yet all of the Tier-1
+   networking providers and all of the Regional Internet Registries
+   still operate as if addresses are scarce and that each device should
+   only have a single, unchanging, published, address.  For example,
+   ARIN's IPv6 block assignment policy requires that an applicant must
+   have multiple physical locations to obtain a prefix shorter than the
+   minimum prefix length (48 bits) that is globally routable, and that
+   the length of the prefix granted will depend upon the number of
+   physical locations such that each location is only given a single
+   routable prefix.  The policy neither contemplates nor provides for
+   using the vast IPv6 address space in any manner other than the way
+   that IPv4 addresses have been used for a half century, one unchanging
+   public address per device.
 
    The vastness of the IPv6 address space makes possible the use of
    secret addresses, and BGP propagation delay combined with time-based
@@ -336,7 +338,7 @@ Table of Contents
    An attacker can purchase a subscription and use a tool like Wireshark
    to see the current IPv6 address that gives him access to the server,
    but if he uses that information to attack the server, the IPv6
-   addresses that the attack uses will reveal his identity.
+   addresses that the attack uses will reveal the subscriber's identity.
 
    A similar approach can be used to secure upstream routers from a
    flooding attack.  A well funded and motivated attacker might use a
@@ -470,13 +472,13 @@ Table of Contents
    /48 while continuing to constrain growth of the DFZ prefix space.
    Sparseness MUST be enforced, but SHOULD NOT be enforced in hardware
    since enforcement can be done administratively.  When a Regional
-   Internet Registries (RIR) delegates a block within the space reserved
+   Internet Registry (RIR) delegates a block within the space reserved
    for sparse addresses, anyone can monitor its footprint in the DFZ and
    report abuse.  Abuse can be defined as use of more than X percent of
    the addresses in the delegation; there is no need to enforce pattern
    regularity.  There is also no need to enforse sparseness in real time
    as long as there is a penalty for abuse, such as loss of the
-   delegation.  (This warrants further discussion.)
+   delegation.  This warrants further discussion.
 
    If, however, there is a need to enforce sparseness in real time, one
    simple algorithm for enforcing sparseness in hardware would be to
