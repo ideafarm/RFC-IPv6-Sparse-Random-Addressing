@@ -90,7 +90,7 @@ would place a new processing burden on the global BGP system, but that burden is
 
 # Robustness, Attack Surface, and Blast Radius
 
-The objective in randomizing the prefix is to exploit asymmetries that put a Distributed Denial of Service (DDoS) attacker and his botnet
+The objective in randomizing the prefix is to exploit asymmetries that put a Distributed Denial of Service (DDoS) attacker's botnet
 at a disadvantage.  In the author's implementation, this is done by withdrawing the eldest prefix and advertising a new prefix every 84 seconds,
 with each prefix being advertised for 22.4 minutes.
 
@@ -138,7 +138,7 @@ The author's implementation will not, at least initially, be suitable for high-s
 for which a processing failure could lead to loss of life or property.
 
 The author personally developed the concepts presented in this document and every line of the trade secret
-code used in his implementation, and this was done solely at his own expense over a 35 year period.
+code, and this was done solely at the author's own expense over a 35 year period.
 
 
 # Likely Number of Implementations (Web Hosting providers) and Total Available Market (TAM)
@@ -177,7 +177,7 @@ unlike anything possible on the conventional, unauthenticated, open-access WWW.
 # Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses
 
 The IPv6 address space is vast.  For example, it contains 68 billion prefixes that are 36 bits long,
-so every human being alive today could be given a /36 prefix for his or her exclusive use for life,
+so every human being alive today could be given a /36 prefix for exclusive use for life,
 and this policy could continue indefinitely without ever consuming more than a small fraction of
 the available address space.  Yet all of the Tier-1 networking providers and all of the Regional Internet
 Registries still operate as if addresses are scarce and that each device should only have a single, unchanging,
@@ -209,7 +209,7 @@ way to prevent this is to give a unique secret to each paid subscriber, which re
 server accepts packets from many IPv6 addresses, one for each subscriber.  An attacker can purchase
 a subscription and use a tool like Wireshark to see the current IPv6 address that gives him access
 to the server, but if he uses that information to attack the server, the IPv6 addresses that the
-attack uses will reveal his identity.
+attack uses will reveal the subscriber's identity.
 
 A similar approach can be used to secure upstream routers from a flooding attack.  A well funded and
 motivated attacker might use a botnet to flood the /48 prefix with randomly addressed packets, not
@@ -231,7 +231,7 @@ provides reduced but adequate functionality.
 Using the vast IPv6 address space in this way consumes orders of magnitude more addresses, so such
 applications revive address exhaustion concerns.  Fortunately, these concerns are mitigated by two
 facts.  First, the space is so vast that, even with current routing practice, every person on the
-planet can be given a /36 prefix for his exclusive use, and each such block contains 4096 routable
+planet can be given a /36 prefix for exclusive use, and each such block contains 4096 routable
 blocks (blocks that use a 48 bit prefix), since 12 bits are available for randomizing
 the prefix.  Second, the RIR's can reserve a portion of the address space for sparse random
 addressing in a way that permits routers to enforce a requirement that routes in that space are
