@@ -215,11 +215,6 @@ processing cost it is willing to bear, in the form of more expensive routers and
 obtain those benefits.
 
 
-# Conventions and Definitions
-
-{::boilerplate bcp14-tagged}
-
-
 # Security Considerations
 
 Securing the Internet against emerging AI-enhanced threats will require "one for all, all for one" community
@@ -277,6 +272,11 @@ and word-wise uniqueness would bar advertisement of any other prefix beginning w
 There is no benefit from reserving a block of addresses unless longer addresses are given global routability
 within the block, and this SHOULD NOT be done without enforcing sparseness in a standard way.  Further
 discussion is warranted.
+
+
+# Conventions and Definitions
+
+{::boilerplate bcp14-tagged}
 
 
 
