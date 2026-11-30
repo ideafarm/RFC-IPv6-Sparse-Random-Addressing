@@ -80,16 +80,19 @@ Table of Contents
    1.  Target Audience, Problem, Solution
    2.  Global BGP Control Plane Load
    3.  Robustness, Attack Surface, and Blast Radius
-   4.  Likely Number of Implementations (Web Hosting providers) and
+   4.  Limitations
+   5.  Export Restrictions ; Military, Dual-use, and Critical
+           Infrastructure Applications
+   6.  Likely Number of Implementations (Web Hosting providers) and
            Total Available Market (TAM)
-   5.  Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses
-   6.  Address Exhaustion and Expansion of the DFZ Prefix Space
-   7.  A New Opportunity and Cost/Benefit Decision
-   8.  Security Considerations
-   9.  IANA Considerations
-   10. Enforcement of Sparseness
-   11. Conventions and Definitions
-   12. Normative References
+   7.  Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses
+   8.  Address Exhaustion and Expansion of the DFZ Prefix Space
+   9.  A New Opportunity and Cost/Benefit Decision
+   10. Security Considerations
+   11. IANA Considerations
+   12. Enforcement of Sparseness
+   13. Conventions and Definitions
+   14. Normative References
    Acknowledgments
    Author's Address
 
@@ -182,7 +185,55 @@ Table of Contents
    system operates at lower cost, and the fallback system delivers an
    inferior but adequate user experience.
 
-4.  Likely Number of Implementations (Web Hosting providers) and Total
+4.  Limitations
+
+   Each subscriber's client program uses a secret IPv6 address to
+   communicate with the web server.  Although the prefix will likely be
+   routable over a 22.4 minute period, the client is authorized to use
+   that address for no more, and typically much less, than 84 seconds.
+   During a carpet bombing attack on the prefix, the client might only
+   be able to use the address for a few seconds.  For such communication
+   to occur at all, client and server must agree on what time it is,
+   within a few seconds.  So the proposed solution, as implemented by
+   the author, is only suitable for basic, stateless web hosting that
+   establishes a new connection for each request.  All applications,
+   including those other than web hosting, must be able to accommodate
+   frequent IPv6 address changes that typically change predictably but
+   can change unpredictably during an attack or otherwise.
+
+   Migration of existing content, even simple static Hypertext Markup
+   Language (HTML) pages, is not trivial.  The HREF attribute of all
+   anchors must specify "[::1]", since the client key program functions
+   as a proxy server.  The browser's "Back" and "Next" buttons are not
+   useable, so the content must provide "Back" and "Next" buttons.  The
+   author's implementation includes a content generation system that
+   handles these issues and also imposes a standard, simple, mostly
+   plain text page format.  Migration to the author's implementation
+   would require a complete rewrite.
+
+5.  Export Restrictions ; Military, Dual-use, and Critical
+    Infrastructure Applications
+
+   The original published draft of this document placed "IPv6 Sparse
+   Random Addressing" into the public domain on January 16, 2026.  The
+   author's implementation is protected by trade secret law.  That
+   implementation uses a custom C++ programming environment that is also
+   a trade secret.  Neither this document nor any of the trade secret
+   software uses technology that is subject to Export Administration
+   Regulations (EAR).  (US 15 eCFR 734.7-8, 15 eCFR Part 774)
+
+   IPv6 Sparse Random Secret Addressing is dual-use technology with
+   military and critical infrastructure applications.  The author's
+   implementation will, at least not initially, be suitable for high-
+   stakes applications, including applications for which a processing
+   failure could lead to loss of life or property.
+
+   The author personally developed both the concepts presented in this
+   document and every line of the trade secret code used in his
+   implementation, and this was done solely at his own expense over a 35
+   year period.
+
+6.  Likely Number of Implementations (Web Hosting providers) and Total
     Available Market (TAM)
 
    The author's implementation of the proposed solution uses twelve
@@ -236,7 +287,7 @@ Table of Contents
    social experience that is quite unlike anything possible on the
    conventional, unauthenticated, open-access WWW.
 
-5.  Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses
+7.  Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses
 
    The IPv6 address space is vast.  For example, it contains 68 billion
    prefixes that are 36 bits long, so every human being alive today
@@ -307,7 +358,7 @@ Table of Contents
    fall back to an alternative system that provides reduced but adequate
    functionality.
 
-6.  Address Exhaustion and Expansion of the DFZ Prefix Space
+8.  Address Exhaustion and Expansion of the DFZ Prefix Space
 
    Using the vast IPv6 address space in this way consumes orders of
    magnitude more addresses, so such applications revive address
@@ -337,7 +388,7 @@ Table of Contents
    because multiple prefixes must be advertised and rotated, which will
    increase the number of prefixes in the DFZ prefix space.
 
-7.  A New Opportunity and Cost/Benefit Decision
+9.  A New Opportunity and Cost/Benefit Decision
 
    The proposed solution defeats Distributed Denial of Service (DDoS)
    attacks, facilitates paid-access websites, and creates accountability
@@ -350,7 +401,7 @@ Table of Contents
    willing to bear, in the form of more expensive routers and higher
    energy consumption, to obtain those benefits.
 
-8.  Security Considerations
+10.  Security Considerations
 
    The author is not aware of any scenario in which the use of secret
    IPv6 addresses creates an attack surface, or reduces the
@@ -390,7 +441,7 @@ Table of Contents
    the costs, then it would be "penny wise and pound foolish" to fail to
    make the necessary accommodations.
 
-9.  IANA Considerations
+11.  IANA Considerations
 
    This document proposes that a /16 block be reserved for sparse random
    addressing:
@@ -406,7 +457,7 @@ Table of Contents
    destinations in this block, routers SHALL enforce sparseness, using
    any of the algorithms specified in this document.
 
-10.  Enforcement of Sparseness
+12.  Enforcement of Sparseness
 
    Reserving a block of addresses for IPv6 Sparse Random Secret
    Addressing would enable the global routing of prefixes longer than
@@ -444,7 +495,7 @@ Table of Contents
    SHOULD NOT be done without enforcing sparseness in a standard way.
    Further discussion is warranted.
 
-11.  Conventions and Definitions
+13.  Conventions and Definitions
 
    The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
    "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
@@ -452,7 +503,7 @@ Table of Contents
    BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
 
-12.  Normative References
+14.  Normative References
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
