@@ -143,22 +143,22 @@ code, and this was done solely at own expense over a 35 year period.
 
 # Likely Number of Implementations (Web Hosting providers) and Total Available Market (TAM)
 
-The experimental production implementation of the proposed solution uses twelve inexpensive VPS and a single /36 address block for the primary system, including
+The author's implementation of the proposed solution uses twelve inexpensive VPS and a single /36 address block for the primary system, including
 order fulfillment.  If
 IPv6 Sparse Random Secret Addressing is deployed at scale globally, this will likely be done, not by individual content
 creators who would each need a /36 block, but by suppliers in a competitive market for such hosting services.  The system is far more complex than
 just spinning up a web server, and there are significant economies of scale, driven primarily by attack mitigation:
 First, the need to stay one step ahead of AI-driven attack technology is a fixed expense.  Second, for given mitigation
 technology, scaling up the number of server clusters makes the entire system more robust against attacks of a given
-intensity.  Early entrants, such as the experimental production implementation, will initially have a competitive advantage, but eventually the
+intensity.  Early entrants, such as the author, will initially have a competitive advantage, but eventually the
 market will be dominated by whoever best delivers the features that users demand, because the economies of scale are
 not so great as to preserve a large supplier with an inferior product.
 
 If so, then implementing the proposed solution at scale globally will not result in a cottage industry of a hundred thousand
-suppliers, each using a /36 block.  A beefed up scaling of the experimental production implementation, using its single /36 block, could single-handedly host a web site for each of
+suppliers, each using a /36 block.  A beefed up scaling of the author's implementation, using its single /36 block, could single-handedly host a web site for each of
 the eight billion people alive on the planet, and also have every one of them as a subscriber.  For address exhaustion planning
 purposes, it might be reasonable to estimate that there won't be more than, say, 100 web hosting suppliers, each using a /36 block,
-competing with each other to deliver a better product than what the experimental production implementation delivers.
+competing with each other to deliver a better product than the product that the author launches the market with.
 
 Implementations of the proposed solution must offer compelling content to overcome significant friction to attract
 paying subscribers.  Consumers of the conventional World Wide Web (WWW) expect to access content anonymously, without
@@ -177,7 +177,7 @@ unlike anything possible on the conventional, unauthenticated, open-access WWW.
 # Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses
 
 The IPv6 address space is vast.  For example, it contains 68 billion prefixes that are 36 bits long,
-so every human being alive today could be given a /36 prefix for exclusive use for life,
+so every human being alive today could be given a /36 prefix for his or her exclusive use for life,
 and this policy could continue indefinitely without ever consuming more than a small fraction of
 the available address space.  Yet all of the Tier-1 networking providers and all of the Regional Internet
 Registries still operate as if addresses are scarce and that each device should only have a single, unchanging,
@@ -209,7 +209,7 @@ way to prevent this is to give a unique secret to each paid subscriber, which re
 server accepts packets from many IPv6 addresses, one for each subscriber.  An attacker can purchase
 a subscription and use a tool like Wireshark to see the current IPv6 address that gives him access
 to the server, but if he uses that information to attack the server, the IPv6 addresses that the
-attack uses will reveal the subscriber's identity.
+attack uses will reveal his identity.
 
 A similar approach can be used to secure upstream routers from a flooding attack.  A well funded and
 motivated attacker might use a botnet to flood the /48 prefix with randomly addressed packets, not
@@ -252,12 +252,25 @@ be advertised and rotated, which will increase the number of prefixes in the DFZ
 # A New Opportunity and Cost/Benefit Decision
 
 The proposed solution defeats Distributed Denial of Service (DDoS) attacks, facilitates paid-access websites,
-and creates accountability to establish the rule of law on the Internet.  Sparse Random Secret Addressing,
-which can only be done with IPv6, is the "killer app" that will drive universal migration to IPv6.
+and creates accountability to establish the rule of law on the Internet.
 
 If these benefits are viewed as significant, the Internet community can then discuss what level of incremental
 processing cost it is willing to bear, in the form of more expensive routers and higher energy consumption, to
 obtain those benefits.
+
+Sparse Random Secret Addressing, which can only be done with IPv6, is the "killer app" that will drive universal migration to IPv6.
+This is not because we will run out of IPv4 addresses.  It is because we will run out of patience.  Our decentralized
+routing scheme emerged at a time when the early Internet serviced closely knit, collegial academics and researchers.
+Today's global Internet is not a place of collegiality and kumbaya brotherhood; it is a literal battlefield
+where non-kinetic, and potentially kinetic, force is used destructively by private persons, territorial nations,
+and other organizations to attack adversaries, establish dominion, and commit crime.  The fatal defect in
+today's routing scheme, as it was originally conceived, is that every host was envisioned as having a single, publicly
+known address, to which anyone else, could send packets.  Today, to deal with bad actors, we have Network Address Translation (NAT),
+scrubbing farms, and other Rube Goldberg contraptions, and network specialists debate how emerging AI technology will change
+the balance of power between the firefighters and the arsonists.  The fundamental problem is that addresses are not secret,
+so anyone on the planet can, at trivial cost, send a deluge of nastygrams to anyone else.  With Sparse Random
+Addressing, which can only be done with IPv6, addresses can be secret, the Gordian-Knot is cut, and the problem
+is solved.
 
 
 # Security Considerations
@@ -287,6 +300,44 @@ us so busy, and IPv6 Sparse Random Secret Addressing will do that.  If in the bi
 the costs, then it would be "penny wise and pound foolish" to fail to make the necessary accommodations.
 
 
+# Enforcement of Sparseness
+
+Reserving a block of addresses for IPv6 Sparse Random Secret Addressing would enable the global routing
+of prefixes longer than /48 while continuing to constrain growth of the DFZ prefix space.  Sparseness
+MUST be enforced, but SHOULD NOT be enforced in hardware since enforcement can be done administratively.
+When a Regional Internet Registries (RIR) delegates a block within the space reserved for sparse addresses,
+anyone can monitor its footprint in the DFZ and report abuse.  Abuse can be defined as use of more than X
+percent of the addresses in the delegation; there is no need to enforce pattern regularity.  There is also
+no need to enforse sparseness in real time as long as there is a penalty for abuse, such as loss of the
+delegation.  (This warrants further discussion.)
+
+If, however, there is a need to enforce sparseness in real time, one simple algorithm for enforcing sparseness in hardware
+would be to globally route a prefix of any length but to require each prefix to be nibble-wise unique, byte-wise unique, or word-wise unique.  For example, if
+the prefix
+
+    1111:2222:3333:4444:5555:6666:7777::/112
+
+is advertised, then nibble-wise uniqueness would bar advertisement of any other prefix beginning with
+
+    1111:2222:3333:4444:5555:6666:777::/108
+
+and byte-wise uniqueness would bar advertisement of any other prefix beginning with
+
+    1111:2222:3333:4444:5555:6666:77::/104
+
+and word-wise uniqueness would bar advertisement of any other prefix beginning with
+
+    1111:2222:3333:4444:5555:6666::/96
+
+The algorithm chosen SHOULD be simple to enforce and SHOULD allow any address X to be routable, but for each
+address X that is routable, N easily identifiable addresses nearby MUST become unroutable, where "nearby" means within the same
+delegation block.  The proposed schemes above MAY be implemented using modulo arithmetic.
+
+There is no benefit from reserving a block for sparse secret addresses unless longer addresses are given global routability
+within that block, and this SHOULD NOT be done without enforcing sparseness in some standard way, either administratively
+or in hardware, or both.  Further discussion is warranted.
+
+
 # IANA Considerations
 
 This document proposes that a /16 block be reserved for sparse random addressing:
@@ -306,37 +357,6 @@ Required IP compliant processing:  External BGP peers SHALL NOT drop routes for 
 block based upon prefix lengths from /0 through /128.  To limit the number of DFZ prefix space
 entries for destinations in this block, routers SHALL enforce sparseness, using any of the algorithms
 specified in this document.
-
-
-# Enforcement of Sparseness
-
-Reserving a block of addresses for IPv6 Sparse Random Secret Addressing would enable the global routing
-of prefixes longer than /48 while continuing to constrain growth of the DFZ prefix space.  One simple
-algorithm for enforcing sparseness in the reserved block would be to globally route a prefix of any
-length up to /120 but to require each prefix to be nibble-wise unique, byte-wise unique, or word-wise unique.  For example, if
-the prefix
-
-    1111:2222:3333:4444:5555:6666:7777::/112
-
-is advertised, then nibble-wise uniqueness would bar advertisement of any other prefix beginning with
-
-    1111:2222:3333:4444:5555:6666:777::/108
-
-and byte-wise uniqueness would bar advertisement of any other prefix beginning with
-
-    1111:2222:3333:4444:5555:6666:77::/104
-
-and word-wise uniqueness would bar advertisement of any other prefix beginning with
-
-    1111:2222:3333:4444:5555:6666::/96
-
-The algorithm chosen SHOULD be simple to enforce and SHOULD allow any address X to be routable, but for each
-address X that is routable, N easily identified addresses nearby MUST become unroutable, where "nearby" means within the same
-delegation block.  The proposed schemes above MAY be implemented using modulo arithmetic.
-
-There is no benefit from reserving a block of addresses unless longer addresses are given global routability
-within the block, and this SHOULD NOT be done without enforcing sparseness in a standard way.  Further
-discussion is warranted.
 
 
 # Conventions and Definitions
