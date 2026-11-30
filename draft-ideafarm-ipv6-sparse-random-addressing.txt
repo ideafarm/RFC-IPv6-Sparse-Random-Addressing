@@ -209,7 +209,7 @@ Table of Contents
    author's implementation includes a content generation system that
    handles these issues and also imposes a standard, simple, mostly
    plain text page format.  Migration to the author's implementation
-   would require a complete rewrite.
+   always requires a complete rewrite.
 
 5.  Export Restrictions ; Military, Dual-use, and Critical
     Infrastructure Applications
