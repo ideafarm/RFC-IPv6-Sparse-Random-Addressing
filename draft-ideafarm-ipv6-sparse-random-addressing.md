@@ -269,6 +269,10 @@ and word-wise uniqueness would bar advertisement of any other prefix beginning w
 
     1111:2222:3333:4444:5555:6666::/96
 
+The algorithm chosen should be simple to enforce and should allow any address X to be routable, but for each
+address X that is routable, N addresses nearby become unroutable, where "nearby" means within the same
+delegation block.
+                 
 There is no benefit from reserving a block of addresses unless longer addresses are given global routability
 within the block, and this SHOULD NOT be done without enforcing sparseness in a standard way.  Further
 discussion is warranted.
