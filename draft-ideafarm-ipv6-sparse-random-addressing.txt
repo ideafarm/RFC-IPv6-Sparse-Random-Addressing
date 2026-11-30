@@ -156,10 +156,10 @@ Table of Contents
 3.  Robustness, Attack Surface, and Blast Radius
 
    The objective in randomizing the prefix is to exploit asymmetries
-   that put a Distributed Denial of Service (DDoS) attacker and his
-   botnet at a disadvantage.  In the author's implementation, this is
-   done by withdrawing the eldest prefix and advertising a new prefix
-   every 84 seconds, with each prefix being advertised for 22.4 minutes.
+   that put a Distributed Denial of Service (DDoS) attacker's botnet at
+   a disadvantage.  In the author's implementation, this is done by
+   withdrawing the eldest prefix and advertising a new prefix every 84
+   seconds, with each prefix being advertised for 22.4 minutes.
 
    Secured connections are supported by using a specially designed
    Domain Name System (DNS) zone server that authenticates the server's
@@ -229,9 +229,8 @@ Table of Contents
    failure could lead to loss of life or property.
 
    The author personally developed the concepts presented in this
-   document and every line of the trade secret code used in his
-   implementation, and this was done solely at his own expense over a 35
-   year period.
+   document and every line of the trade secret code, and this was done
+   solely at the author's own expense over a 35 year period.
 
 6.  Likely Number of Implementations (Web Hosting providers) and Total
     Available Market (TAM)
@@ -291,21 +290,21 @@ Table of Contents
 
    The IPv6 address space is vast.  For example, it contains 68 billion
    prefixes that are 36 bits long, so every human being alive today
-   could be given a /36 prefix for his or her exclusive use for life,
-   and this policy could continue indefinitely without ever consuming
-   more than a small fraction of the available address space.  Yet all
-   of the Tier-1 networking providers and all of the Regional Internet
-   Registries still operate as if addresses are scarce and that each
-   device should only have a single, unchanging, published, address.
-   For example, ARIN's IPv6 block assignment policy requires that an
-   applicant must have multiple physical locations to obtain a prefix
-   shorter than the minimum prefix length (48 bits) that is globally
-   routable, and that the length of the prefix granted will depend upon
-   the number of physical locations such that each location is only
-   given a single routable prefix.  The policy neither contemplates nor
-   provides for using the vast IPv6 address space in any manner other
-   than the way that IPv4 addresses have been used for a half century,
-   one unchanging public address per device.
+   could be given a /36 prefix for exclusive use for life, and this
+   policy could continue indefinitely without ever consuming more than a
+   small fraction of the available address space.  Yet all of the Tier-1
+   networking providers and all of the Regional Internet Registries
+   still operate as if addresses are scarce and that each device should
+   only have a single, unchanging, published, address.  For example,
+   ARIN's IPv6 block assignment policy requires that an applicant must
+   have multiple physical locations to obtain a prefix shorter than the
+   minimum prefix length (48 bits) that is globally routable, and that
+   the length of the prefix granted will depend upon the number of
+   physical locations such that each location is only given a single
+   routable prefix.  The policy neither contemplates nor provides for
+   using the vast IPv6 address space in any manner other than the way
+   that IPv4 addresses have been used for a half century, one unchanging
+   public address per device.
 
    The vastness of the IPv6 address space makes possible the use of
    secret addresses, and BGP propagation delay combined with time-based
@@ -335,7 +334,7 @@ Table of Contents
    An attacker can purchase a subscription and use a tool like Wireshark
    to see the current IPv6 address that gives him access to the server,
    but if he uses that information to attack the server, the IPv6
-   addresses that the attack uses will reveal his identity.
+   addresses that the attack uses will reveal the subscriber's identity.
 
    A similar approach can be used to secure upstream routers from a
    flooding attack.  A well funded and motivated attacker might use a
@@ -365,19 +364,19 @@ Table of Contents
    exhaustion concerns.  Fortunately, these concerns are mitigated by
    two facts.  First, the space is so vast that, even with current
    routing practice, every person on the planet can be given a /36
-   prefix for his exclusive use, and each such block contains 4096
-   routable blocks (blocks that use a 48 bit prefix), since 12 bits are
-   available for randomizing the prefix.  Second, the RIR's can reserve
-   a portion of the address space for sparse random addressing in a way
-   that permits routers to enforce a requirement that routes in that
-   space are sparse.  This would enable routers to treat much longer
-   prefixes as globally routable in that space.  (In that space, the
-   number of routes in the DFZ prefix space would be constrained by
-   enforced sparseness rather than prefix length.)  It might take
-   several years for such prefixes to become reliably routable, but
-   after that transition, sparse random addressing would no longer
-   require prefixes shorter than /48.  So sparse random addressing would
-   not, long term, create an address exhaustion concern.
+   prefix for exclusive use, and each such block contains 4096 routable
+   blocks (blocks that use a 48 bit prefix), since 12 bits are available
+   for randomizing the prefix.  Second, the RIR's can reserve a portion
+   of the address space for sparse random addressing in a way that
+   permits routers to enforce a requirement that routes in that space
+   are sparse.  This would enable routers to treat much longer prefixes
+   as globally routable in that space.  (In that space, the number of
+   routes in the DFZ prefix space would be constrained by enforced
+   sparseness rather than prefix length.)  It might take several years
+   for such prefixes to become reliably routable, but after that
+   transition, sparse random addressing would no longer require prefixes
+   shorter than /48.  So sparse random addressing would not, long term,
+   create an address exhaustion concern.
 
    Explosive growth of the DFZ prefix space, not address exhaustion,
    will likely be what constrains use of the vast IPv6 address space.
