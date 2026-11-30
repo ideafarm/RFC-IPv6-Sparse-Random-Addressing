@@ -223,6 +223,20 @@ obtain those benefits.
 
 # Security Considerations
 
+The author is not aware of any scenario in which the use of secret IPv6 addresses creates an attack surface or
+reduces the effectiveness of current mitigation technologies.  Discussion is warranted.
+
+If adoption of the proposed solution is widespread and successful in hardening web hosting providers, there
+will be a "creative response".  Bad actors won't willingly be put out of business, and government bad actors
+won't abandon their geopolitical objectives.  Providers of scrubbing services will also resist adoption of
+this technology by entities who would otherwise use their scrubbing services.  So adoption of sparse secret
+address technology will likely encourage investment in development of nefarious technologies to target
+intended victim entities in new ways, and pressure will be applied to registries like ARIN and to other
+choke points in the Internet community to derail adoption of Sparse Random Secret Addressing.  If adoption
+of the proposed solution has the effect of driving adoption of IPv6, entities who have a vested interest
+in preserving the IPv4+IPv6 status quo, including consulting networking specialists, will join those who
+have a vested interest in the current lawlessness to oppose change.
+
 Securing the Internet against emerging AI-enhanced threats will require "one for all, all for one" community
 thinking.  The most effective way to secure any component of the Internet is to just turn it off, but, of
 course, that doesn't optimize the big picture.  The use of sparse random secret IPv6 addresses is a novel
