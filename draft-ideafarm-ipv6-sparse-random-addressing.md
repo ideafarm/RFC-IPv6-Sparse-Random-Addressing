@@ -137,28 +137,28 @@ IPv6 Sparse Random Secret Addressing is dual-use technology with military and cr
 The experimental production implementation will not, at least initially, be suitable for high-stakes applications, including applications
 for which a processing failure could lead to loss of life or property.
 
-The author personally developed the concepts presented in this document, as well as every line of the trade secret
+The author personally developed the concepts presented in this document, as well as every one of the 1/2 million lines of trade secret
 code, and this was done solely at own expense over a 35 year period.
 
 
 # Likely Number of Implementations (Web Hosting providers) and Total Available Market (TAM)
 
-The author's implementation of the proposed solution uses twelve inexpensive VPS and a single /36 address block for the primary system, including
+The experimental production implementation of the proposed solution uses twelve inexpensive VPS and a single /36 address block for the primary system, including
 order fulfillment.  If
 IPv6 Sparse Random Secret Addressing is deployed at scale globally, this will likely be done, not by individual content
 creators who would each need a /36 block, but by suppliers in a competitive market for such hosting services.  The system is far more complex than
 just spinning up a web server, and there are significant economies of scale, driven primarily by attack mitigation:
 First, the need to stay one step ahead of AI-driven attack technology is a fixed expense.  Second, for given mitigation
 technology, scaling up the number of server clusters makes the entire system more robust against attacks of a given
-intensity.  Early entrants, such as the author, will initially have a competitive advantage, but eventually the
+intensity.  Early entrants, such as the experimental production implementation, will initially have a competitive advantage, but eventually the
 market will be dominated by whoever best delivers the features that users demand, because the economies of scale are
 not so great as to preserve a large supplier with an inferior product.
 
 If so, then implementing the proposed solution at scale globally will not result in a cottage industry of a hundred thousand
-suppliers, each using a /36 block.  A beefed up scaling of the author's implementation, using its single /36 block, could single-handedly host a web site for each of
+suppliers, each using a /36 block.  A beefed up scaling of the experimental production implementation, using its single /36 block, could single-handedly host a web site for each of
 the eight billion people alive on the planet, and also have every one of them as a subscriber.  For address exhaustion planning
 purposes, it might be reasonable to estimate that there won't be more than, say, 100 web hosting suppliers, each using a /36 block,
-competing with each other to deliver a better product than the product that the author launches the market with.
+competing with each other to deliver a better product than what the experimental production implementation delivers.
 
 Implementations of the proposed solution must offer compelling content to overcome significant friction to attract
 paying subscribers.  Consumers of the conventional World Wide Web (WWW) expect to access content anonymously, without
@@ -177,7 +177,7 @@ unlike anything possible on the conventional, unauthenticated, open-access WWW.
 # Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses
 
 The IPv6 address space is vast.  For example, it contains 68 billion prefixes that are 36 bits long,
-so every human being alive today could be given a /36 prefix for his or her exclusive use for life,
+so every human being alive today could be given a /36 prefix for exclusive use for life,
 and this policy could continue indefinitely without ever consuming more than a small fraction of
 the available address space.  Yet all of the Tier-1 networking providers and all of the Regional Internet
 Registries still operate as if addresses are scarce and that each device should only have a single, unchanging,
@@ -209,7 +209,7 @@ way to prevent this is to give a unique secret to each paid subscriber, which re
 server accepts packets from many IPv6 addresses, one for each subscriber.  An attacker can purchase
 a subscription and use a tool like Wireshark to see the current IPv6 address that gives him access
 to the server, but if he uses that information to attack the server, the IPv6 addresses that the
-attack uses will reveal his identity.
+attack uses will reveal the subscriber's identity.
 
 A similar approach can be used to secure upstream routers from a flooding attack.  A well funded and
 motivated attacker might use a botnet to flood the /48 prefix with randomly addressed packets, not
@@ -305,11 +305,11 @@ the costs, then it would be "penny wise and pound foolish" to fail to make the n
 Reserving a block of addresses for IPv6 Sparse Random Secret Addressing would enable the global routing
 of prefixes longer than /48 while continuing to constrain growth of the DFZ prefix space.  Sparseness
 MUST be enforced, but SHOULD NOT be enforced in hardware since enforcement can be done administratively.
-When a Regional Internet Registries (RIR) delegates a block within the space reserved for sparse addresses,
+When a Regional Internet Registry (RIR) delegates a block within the space reserved for sparse addresses,
 anyone can monitor its footprint in the DFZ and report abuse.  Abuse can be defined as use of more than X
 percent of the addresses in the delegation; there is no need to enforce pattern regularity.  There is also
 no need to enforse sparseness in real time as long as there is a penalty for abuse, such as loss of the
-delegation.  (This warrants further discussion.)
+delegation.  This warrants further discussion.
 
 If, however, there is a need to enforce sparseness in real time, one simple algorithm for enforcing sparseness in hardware
 would be to globally route a prefix of any length but to require each prefix to be nibble-wise unique, byte-wise unique, or word-wise unique.  For example, if
