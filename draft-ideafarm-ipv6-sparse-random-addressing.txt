@@ -117,6 +117,23 @@ Table of Contents
    outages reinforce collective threat awareness and galvanize defensive
    vigilance.
 
+   This document proposes a mechanism for keeping addresses secret
+   without changing the current system of decentralized routing.  This
+   fundamental change will be opposed by entities who have a vested
+   interest in maintaining the status quo.  As with any innovation, the
+   proposed solution will have many diffuse beneficiaries and a small
+   number of highly motivated opponents.  So this document is written
+   for these audiences:
+
+   *  Any network administrator investigating why a BGP update occurs
+      every 84 seconds for prefixes within 2602:ff03::/36.
+
+   *  Network engineers whose company would benefit from elimination of
+      DDOS attacks.
+
+   *  Any company who would benefit from a killer app that will
+      accelerate migration to IPv6 from IPv4.
+
 2.  Global BGP Control Plane Load
 
    The fallback system does not use a BGP peer.  The primary system
@@ -435,19 +452,18 @@ Table of Contents
    If adoption of the proposed solution is widespread and successful in
    hardening web hosting providers, there will be a "creative response".
    Bad actors won't willingly be put out of business, and government bad
-   actors won't abandon their geopolitical objectives.  Providers of
-   scrubbing services will also resist adoption of this technology by
-   entities who would otherwise use their scrubbing services.  So
-   adoption of sparse secret address technology will likely encourage
-   investment in development of nefarious technologies to target
-   intended victim entities in new ways, and pressure will be applied to
-   registries like ARIN and to other choke points in the Internet
-   community to derail adoption of Sparse Random Secret Addressing.  If
-   adoption of the proposed solution has the effect of driving adoption
-   of IPv6, entities who have a vested interest in preserving the
-   IPv4+IPv6 status quo, including consulting networking specialists,
-   will join those who have a vested interest in the current lawlessness
-   to oppose change.
+   actors won't abandon their geopolitical objectives.  Scrubbing
+   services providers will also resist adoption of this technology to
+   preserve TAM.  So adoption of sparse secret address technology will
+   likely encourage investment in development of new nefarious
+   technologies to target intended victim entities in new ways, and
+   pressure will be applied to RIR's and to other choke points /power
+   centers in the Internet community to derail adoption of Sparse Random
+   Secret Addressing.  If adoption of the proposed solution has the
+   effect of driving adoption of IPv6, entities who have a vested
+   interest in preserving the IPv4+IPv6 status quo, including consulting
+   networking specialists, will join those who have a vested interest in
+   the current lawlessness to oppose change.
 
    Securing the Internet against emerging AI-enhanced threats will
    require "one for all, all for one" community thinking.  The most
