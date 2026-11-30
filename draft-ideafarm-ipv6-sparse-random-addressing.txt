@@ -224,7 +224,7 @@ Table of Contents
 
    IPv6 Sparse Random Secret Addressing is dual-use technology with
    military and critical infrastructure applications.  The author's
-   implementation will, at least not initially, be suitable for high-
+   implementation will not, at least initially, be suitable for high-
    stakes applications, including applications for which a processing
    failure could lead to loss of life or property.
 
