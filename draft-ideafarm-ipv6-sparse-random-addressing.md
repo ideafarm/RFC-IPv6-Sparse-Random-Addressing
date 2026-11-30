@@ -223,8 +223,8 @@ obtain those benefits.
 
 # Security Considerations
 
-The author is not aware of any scenario in which the use of secret IPv6 addresses creates an attack surface or
-reduces the effectiveness of current mitigation technologies.  Discussion is warranted.
+The author is not aware of any scenario in which the use of secret IPv6 addresses creates an attack surface, or
+reduces the effectiveness of current mitigation technologies, for existing technologies.  Discussion is warranted.
 
 If adoption of the proposed solution is widespread and successful in hardening web hosting providers, there
 will be a "creative response".  Bad actors won't willingly be put out of business, and government bad actors
