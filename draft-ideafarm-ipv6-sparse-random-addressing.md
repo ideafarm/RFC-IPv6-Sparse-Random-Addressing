@@ -134,7 +134,7 @@ that is also a trade secret.  Neither this document nor any of the trade secret 
 Export Administration Regulations (EAR). (US 15 eCFR 734.7-8, 15 eCFR Part 774)
 
 IPv6 Sparse Random Secret Addressing is dual-use technology with military and critical infrastructure applications.
-The author's implementation will, at least not initially, be suitable for high-stakes applications, including applications
+The author's implementation will not, at least initially, be suitable for high-stakes applications, including applications
 for which a processing failure could lead to loss of life or property.
 
 The author personally developed both the concepts presented in this document and every line of the trade secret
