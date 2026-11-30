@@ -4,8 +4,8 @@
 
 IP Version 6 Working Group                                W. O. Ideafarm
 Internet-Draft                                              IDEAFARM.COM
-Intended status: Informational                          29 November 2026
-Expires: 2 June 2027
+Intended status: Informational                          30 November 2026
+Expires: 3 June 2027
 
 
                   IPv6 Sparse Random Secret Addressing
@@ -62,7 +62,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 2 June 2027.
+   This Internet-Draft will expire on 3 June 2027.
 
 Copyright Notice
 
@@ -85,10 +85,10 @@ Table of Contents
    5.  Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses
    6.  Address Exhaustion and Expansion of the DFZ Prefix Space
    7.  A New Opportunity and Cost/Benefit Decision
-   8.  Conventions and Definitions
-   9.  Security Considerations
-   10. IANA Considerations
-   11. Enforcement of Sparseness
+   8.  Security Considerations
+   9.  IANA Considerations
+   10. Enforcement of Sparseness
+   11. Conventions and Definitions
    12. Normative References
    Acknowledgments
    Author's Address
@@ -342,15 +342,7 @@ Table of Contents
    willing to bear, in the form of more expensive routers and higher
    energy consumption, to obtain those benefits.
 
-8.  Conventions and Definitions
-
-   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
-   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
-   "OPTIONAL" in this document are to be interpreted as described in
-   BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
-   capitals, as shown here.
-
-9.  Security Considerations
+8.  Security Considerations
 
    Securing the Internet against emerging AI-enhanced threats will
    require "one for all, all for one" community thinking.  The most
@@ -366,7 +358,7 @@ Table of Contents
    arsonists who keep us so busy, and IPv6 Sparse Random Secret
    Addressing will do that.
 
-10.  IANA Considerations
+9.  IANA Considerations
 
    This document proposes that a /16 block be reserved for sparse random
    addressing:
@@ -382,7 +374,7 @@ Table of Contents
    destinations in this block, routers SHALL enforce sparseness, using
    any of the algorithms specified in this document.
 
-11.  Enforcement of Sparseness
+10.  Enforcement of Sparseness
 
    Reserving a block of addresses for IPv6 Sparse Random Secret
    Addressing would enable the global routing of prefixes longer than
@@ -413,6 +405,14 @@ Table of Contents
    addresses are given global routability within the block, and this
    SHOULD NOT be done without enforcing sparseness in a standard way.
    Further discussion is warranted.
+
+11.  Conventions and Definitions
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in
+   BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
 
 12.  Normative References
 
