@@ -137,7 +137,7 @@ IPv6 Sparse Random Secret Addressing is dual-use technology with military and cr
 The author's implementation will not, at least initially, be suitable for high-stakes applications, including applications
 for which a processing failure could lead to loss of life or property.
 
-The author personally developed both the concepts presented in this document and every line of the trade secret
+The author personally developed the concepts presented in this document and every line of the trade secret
 code used in his implementation, and this was done solely at his own expense over a 35 year period.
 
 
