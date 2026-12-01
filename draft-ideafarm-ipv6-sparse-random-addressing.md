@@ -433,6 +433,10 @@ or administrative methods specified in this document.
 # Acknowledgments
 {:numbered="false"}
 
+The Google Gemini 4 Hydrogen Large Language Model (LLM) was used for research and to generate portions
+of the text.  All claims regarding networking hardware capabilities originated from LLM assessments
+rather than from personal research or expertise.
+
 Thanks to the ARIN Regional Internet Registry for providing the IPv6 /36 block
 used in the experimental production implementation of IPv6 Sparse Random Secret Addressing.
 
