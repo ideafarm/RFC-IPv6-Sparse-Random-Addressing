@@ -641,7 +641,8 @@ Table of Contents
    routes for prefixes within this block based upon prefix lengths from
    /0 through /128.  To limit the number of DFZ prefix space entries for
    destinations in this block, routers SHALL enforce sparseness, using
-   any of the algorithms specified in this document.
+   any of the algorithms or administrative methods specified in this
+   document.
 
 14.  Conventions and Definitions
 
