@@ -141,8 +141,14 @@ Mitigation Note: Staggering peer update schedules uniformly across the 84-second
 workload into a steady stream (about 179 FIB updates/sec at 7,500 peers). While this raises the practical degradation threshold toward roughly 25,000 to 40,000
 peers, at which point sustained RIB-to-FIB programming throughput becomes the limiting factor, large-scale deployments would require coordination with upstream transit providers.
 
-The proposed solution has the capacity to introduce hardened web hosting at niche scale.  But any upscaling toward mass deployment would require
-a transformative upgrade in routing hardware.
+The proposed solution has the capacity to introduce hardened web hosting at niche scale with negligible impact on BGP convergence.  Increases in the number
+of subscribers to mass market levels would not impact BGP as long as capacity is added by increasing the number of web servers behind each BGP speaker router.
+In might be possible to adequately service all eight billion humans using a single pair of channels.  But even if that is possible, the optimal number of
+channels increases to at least several hundred, in order to exploit BGP propogation delays and to harden the system against route hijacking.  In such a scenario,
+the "client key" program that each subscriber uses would be smart enough to monitor the status of all channels and to use whichever channel is currently
+providing the lowest latency.
+
+However, any massive upscaling in the number of channels to achieve some unknown technical objective would require a transformative upgrade in routing hardware.
 
 
 # Robustness, Attack Surface, and Blast Radius
