@@ -12,7 +12,7 @@ facilitate paid-access websites, and create accountability to establish the rule
 achieved by embedding three time-based passwords within the advertised prefix and Interface Identifier (IID) portions. 
        The passwords are calculated using unique secrets provisioned to each subscriber.  Route secrecy is achieved by rotating a set
 of advertised routes every 84 seconds, creating a race that bad actors can't win.  Sparseness prevents attack packets from reaching
-the web server.  Uniqueness creates accountability.  An orthogonally hardened fallback system deprives the attacker of any chance
+the web servers.  Uniqueness creates accountability.  An orthogonally hardened fallback system deprives the attacker of any chance
 to inflict harm. This document focuses on providing hardened web hosting, but secret addressing can be applied more generally. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
@@ -1051,11 +1051,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">Secret Addressing</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Ideafarm</td>
-<td class="center">Expires 3 June 2027</td>
+<td class="center">Expires 4 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1068,12 +1068,12 @@ svg {
 <dd class="internet-draft">draft-ideafarm-ipv6-sparse-random-addressing-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-30" class="published">30 November 2026</time>
+<time datetime="2026-12-01" class="published">1 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-03">3 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-04">4 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1091,7 +1091,7 @@ facilitate paid-access websites, and create accountability to establish the rule
 achieved by embedding three time-based passwords within the advertised prefix and Interface Identifier (IID) portions.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 <p id="section-abstract-2">The passwords are calculated using unique secrets provisioned to each subscriber.  Route secrecy is achieved by rotating a set
 of advertised routes every 84 seconds, creating a race that bad actors can't win.  Sparseness prevents attack packets from reaching
-the web server.  Uniqueness creates accountability.  An orthogonally hardened fallback system deprives the attacker of any chance
+the web servers.  Uniqueness creates accountability.  An orthogonally hardened fallback system deprives the attacker of any chance
 to inflict harm. This document focuses on providing hardened web hosting, but secret addressing can be applied more generally.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
@@ -1129,7 +1129,7 @@ to inflict harm. This document focuses on providing hardened web hosting, but se
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 3 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 4 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1243,21 +1243,28 @@ So this document is written for these audiences:<a href="#section-1-3" class="pi
       <h2 id="name-global-bgp-control-plane-lo">
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-global-bgp-control-plane-lo" class="section-name selfRef">Global BGP Control Plane Load</a>
       </h2>
-<p id="section-2-1">The fallback system does not use a BGP peer.  The primary system impacts BGP as follows.  Every 84 seconds, a new /48 prefix is randomly
-selected from a /36 block that is authenticated with Resource Public Key Infrastructure (RPKI), with a single Route Origin
-Authorization (ROA) that specifies the /36 and authorizes prefixes up to /48.  The new /48 is advertised, and, after 16 intervals
-(22.4 minutes), is withdrawn, maintaining a steady-state footprint of 16 active /48 routes.  The rhythm of BGP updates is constant
-like the ticking of a clock, except that all prefixes are withdrawn for several hours if a major volumetric attack is detected,
-so there is no attack or act-of-God scenario in which a destabilizing feedback loop can arise.<a href="#section-2-1" class="pilcrow">¶</a></p>
-<p id="section-2-2">Each /48 is a single-homed, unicast, non-transit leaf prefix entering the global Default-Free Zone (DFZ) through a single Origin ASN.
+<p id="section-2-1">The fallback system does not use a BGP peer.  The primary system impacts BGP as follows.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-2">At the beginning of each 84 second interval, the BGP speaker updates its active set of 16 distinct IPv6 /48 prefixes using a First-In,
+First-Out (FIFO) sliding window.  The oldest prefix is withdrawn (MP_UNREACH_NLRI) and replaced by a newly drawn distinct advertised
+prefix (MP_REACH_NLRI).<a href="#section-2-2" class="pilcrow">¶</a></p>
+<p id="section-2-3">All advertised /48 prefixes are randomly drawn from currently inactive prefixes in a /36 block that is authenticated with Resource Public
+Key Infrastructure (RPKI), with a single Route Origin Authorization (ROA) that specifies the /36 and authorizes prefixes up to /48.
+Each prefix lives for sixteen 84 second intervals (22.4 minutes), so that in the steady state there are 16 active prefixes, with a
+constant, deterministic rate of incremental BGP UPDATE churn.<a href="#section-2-3" class="pilcrow">¶</a></p>
+<p id="section-2-4">The BGP update is done in a manner that ensures that there are no BGP session resets, no ROUTE-REFRESH bursts, and no re-advertisements
+of the unchanged routes.  Practically every add+withdraw update will be wrapped in a single BGP update message, although these updates
+will occasionally be sent as separate messages.  The rhythm of BGP updates is constant like the ticking of a clock, except that all
+prefixes are withdrawn for several hours if a major volumetric attack is detected, so there is no attack or act-of-God scenario in which a
+destabilizing feedback loop can arise.<a href="#section-2-4" class="pilcrow">¶</a></p>
+<p id="section-2-5">Each /48 is a single-homed, unicast, non-transit leaf prefix entering the global Default-Free Zone (DFZ) through a single Origin ASN.
 The announcement of each /48, and scheduled withdrawal 22.4 minutes later, is completely isolated to that Network Layer Reachability
 Information (NLRI) and does not trigger BGP path exploration, multihomed tie-breaking, or RPKI cache churn.  Each lifecycle event incurs
 only a single Adj-RIB-In, Loc-RIB, and FIB insertion and deletion across global DFZ routers, generating zero cross-prefix route recalculation,
 zero inter-AS path exploration, and zero RPKI repository or RPKI-to-Router (RTR) cache churn.  Rarely, with probability 0.02% (1/4096), a newly advertised
 /48 will have been withdrawn 84 seconds earlier. Under best practice Route Flap Damping (RFD) settings (RIPE-580), the probability of
-suppression is astronomically small. To eliminate the need to maintain and secretly communicate state, nothing is done to prevent such collisions.<a href="#section-2-2" class="pilcrow">¶</a></p>
-<p id="section-2-3">Deploying sparse random addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
-would place a new processing burden on the global BGP system, but that burden is optimized to be trivial.<a href="#section-2-3" class="pilcrow">¶</a></p>
+suppression is astronomically small. To eliminate the need to maintain and secretly communicate state, nothing is done to prevent such collisions.<a href="#section-2-5" class="pilcrow">¶</a></p>
+<p id="section-2-6">Deploying sparse random addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
+would place a new processing burden on the global BGP system, but that burden is optimized to be trivial.  Further discussion is warranted.<a href="#section-2-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="robustness-attack-surface-and-blast-radius">
