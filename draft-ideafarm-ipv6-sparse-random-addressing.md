@@ -106,6 +106,39 @@ suppression is astronomically small. To eliminate the need to maintain and secre
 Deploying sparse random addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
 would place a new processing burden on the global BGP system, but that burden is optimized to be trivial.  Further discussion is warranted.
 
+For simplicity, this document presents the proposed solution as implemented with a single router and a single web server.  But the experimental
+production implementation uses two "channels", with updates in the second channel timed 42 seconds after updates in the first channel.  This is
+to give each channel's router and web server time to reconfigure itself.  The 84 second interval was chosen to be as short as possible while
+being long enough for reconfiguration to be completed reliably.  This interval length is more than double the standard 30-second eBGP Minimum
+Route Advertisement Interval (MRAI) suggested in RFC 4271 (Section 9.2.1.1), preventing downstream BGP speakers from coalescing consecutive update cycles.
+
+
+# Global Routing Degredation at Scale
+
+To assess the potential for convergence instability, consider three scaling scenarios for finely time-synchronized Vultr-hosted peers (sharing a common
+upstream transit ASN path) that attempt to emit one route addition and one withdrawal at the exact same instant every 84 seconds:
+
+1. Single Peer (1 peer): Generates one addition and one withdrawal every 84 seconds (~0.024 prefix state changes/sec). Even on a congested
+downstream router, this control-plane and FIB workload is negligible and has no practical effect on convergence.
+
+2. Small Synchronized Cluster (100 topologically proximate peers): Generates an instantaneous microburst of 100 additions and 100 withdrawals every
+84 seconds at shared downstream transit routers. Even when perfectly aligned in time, 200 simultaneous FIB state changes drain in tens of milliseconds
+on modern forwarding hardware, resulting in no practical impact on convergence.
+
+3. Large-Scale Synchronized Deployment (7,500 peers): Generates an instantaneous thundering-herd microburst of 7,500 additions and 7,500 withdrawals
+(15,000 FIB mutations) at the exact same moment every 84 seconds. First, the simultaneous arrival of 7,500 BGP UPDATE packets creates an ingress CPU
+and socket-scheduling spike at the provider's BGP route reflectors before NLRI attribute packing can occur on egress. Second, downstream transit routers
+receive a compressed step-function burst of 15,000 IPv6 FIB insertions and deletions. On heavily loaded routers whose RIB-to-FIB programming rate is
+constrained to a few thousand routes per second, draining this instantaneous backlog introduces a multi-second forwarding-plane stall that noticeably
+delays convergence for concurrent, unrelated routing changes.
+
+Mitigation Note: Staggering peer update schedules uniformly across the 84-second interval eliminates the thundering-herd microburst and converts the
+workload into a steady stream (about 179 FIB updates/sec at 7,500 peers). While this raises the practical degradation threshold toward roughly 25,000 to 40,000
+peers, at which point sustained RIB-to-FIB programming throughput becomes the limiting factor, large-scale deployments would require coordination with upstream transit providers.
+
+The proposed solution has the capacity to introduce hardened web hosting at niche scale.  But any upscaling toward mass deployment would require
+a transformative upgrade in routing hardware.
+
 
 # Robustness, Attack Surface, and Blast Radius
 
@@ -142,7 +175,17 @@ Migration of existing content, even simple static Hypertext Markup Language (HTM
 specify "[::1]", since the client key program functions as a proxy server.  The browser's "Back" and "Next" buttons are not useable, so the
 content must provide "Back" and "Next" buttons.  The experimental production implementation includes a content generation system that handles
 these issues and also imposes a standard, simple, mostly plain text page format.  Migration to the experimental production implementation always requires a complete
-rewrite.
+rewrite, and all content other than plain text must be hosted elsewhere.
+
+Operating web servers hardened using the proposed solution will require orders of magnitude more server hardware.  With a conventional
+server listening to a single, published IPv6 (or IPv4) address, either network or CPU saturation will be the bottleneck limiting the
+capacity to serve pages to clients.  But with the proposed solution, each subscriber uses a unique IPv6 address to connect to the
+server, so the bottleneck is the server's capacity to manage all of the addresses, each of which changes every 84 seconds.  An address
+can be "just in time" registered on the network interface, so it is the number of active subscribers, not the total number of
+subscribers, that is limited.  Experience with the experimental production server suggests that each pair of web servers (one for each
+channel) can handle about 500 active subscribers.  To put this into perspective, about 50 million people worldwide are actively using Facebook
+at any particular time.  The proposed solution would require 200,000 web servers to handle that many subscribers.  (Meta is estimated to
+be operating more than a million servers, but those servers are doing more than serving static, text-only web pages.)
 
 
 # Export Restrictions ; Military, Dual-use, and Critical Infrastructure Applications
