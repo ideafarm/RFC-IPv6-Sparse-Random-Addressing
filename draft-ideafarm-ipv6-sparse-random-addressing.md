@@ -46,7 +46,7 @@ achieved by embedding three time-based passwords within the advertised prefix an
 
 The passwords are calculated using unique secrets provisioned to each subscriber.  Route secrecy is achieved by rotating a set
 of advertised routes every 84 seconds, creating a race that bad actors can't win.  Sparseness prevents attack packets from reaching
-the web server.  Uniqueness creates accountability.  An orthogonally hardened fallback system deprives the attacker of any chance
+the web servers.  Uniqueness creates accountability.  An orthogonally hardened fallback system deprives the attacker of any chance
 to inflict harm. This document focuses on providing hardened web hosting, but secret addressing can be applied more generally.
 
 
@@ -78,12 +78,22 @@ So this document is written for these audiences:
 
 # Global BGP Control Plane Load
 
-The fallback system does not use a BGP peer.  The primary system impacts BGP as follows.  Every 84 seconds, a new /48 prefix is randomly
-selected from a /36 block that is authenticated with Resource Public Key Infrastructure (RPKI), with a single Route Origin
-Authorization (ROA) that specifies the /36 and authorizes prefixes up to /48.  The new /48 is advertised, and, after 16 intervals
-(22.4 minutes), is withdrawn, maintaining a steady-state footprint of 16 active /48 routes.  The rhythm of BGP updates is constant
-like the ticking of a clock, except that all prefixes are withdrawn for several hours if a major volumetric attack is detected,
-so there is no attack or act-of-God scenario in which a destabilizing feedback loop can arise.
+The fallback system does not use a BGP peer.  The primary system impacts BGP as follows.
+
+At the beginning of each 84 second interval, the BGP speaker updates its active set of 16 distinct IPv6 /48 prefixes using a First-In,
+First-Out (FIFO) sliding window.  The oldest prefix is withdrawn (MP_UNREACH_NLRI) and replaced by a newly drawn distinct advertised
+prefix (MP_REACH_NLRI).
+
+All advertised /48 prefixes are randomly drawn from currently inactive prefixes in a /36 block that is authenticated with Resource Public
+Key Infrastructure (RPKI), with a single Route Origin Authorization (ROA) that specifies the /36 and authorizes prefixes up to /48.
+Each prefix lives for sixteen 84 second intervals (22.4 minutes), so that in the steady state there are 16 active prefixes, with a
+constant, deterministic rate of incremental BGP UPDATE churn.
+
+The BGP update is done in a manner that ensures that there are no BGP session resets, no ROUTE-REFRESH bursts, and no re-advertisements
+of the unchanged routes.  Practically every add+withdraw update will be wrapped in a single BGP update message, although these updates
+will occasionally be sent as separate messages.  The rhythm of BGP updates is constant like the ticking of a clock, except that all
+prefixes are withdrawn for several hours if a major volumetric attack is detected, so there is no attack or act-of-God scenario in which a
+destabilizing feedback loop can arise.
 
 Each /48 is a single-homed, unicast, non-transit leaf prefix entering the global Default-Free Zone (DFZ) through a single Origin ASN.
 The announcement of each /48, and scheduled withdrawal 22.4 minutes later, is completely isolated to that Network Layer Reachability
@@ -94,7 +104,7 @@ zero inter-AS path exploration, and zero RPKI repository or RPKI-to-Router (RTR)
 suppression is astronomically small. To eliminate the need to maintain and secretly communicate state, nothing is done to prevent such collisions.
 
 Deploying sparse random addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
-would place a new processing burden on the global BGP system, but that burden is optimized to be trivial.
+would place a new processing burden on the global BGP system, but that burden is optimized to be trivial.  Further discussion is warranted.
 
 
 # Robustness, Attack Surface, and Blast Radius
