@@ -114,7 +114,7 @@ being long enough for reconfiguration to be completed reliably.  This interval l
 Route Advertisement Interval (MRAI) suggested in RFC 4271 (Section 9.2.1.1), preventing downstream BGP speakers from coalescing consecutive update cycles.
 
 
-# Global Routing Degredation at Scale
+# Global Routing Degradation at Scale
 
 To assess the potential for convergence instability, consider three scaling scenarios for finely time-synchronized Vultr-hosted peers (sharing a common
 upstream transit ASN path) that attempt to emit one route addition and one withdrawal at the exact same instant every 84 seconds:
