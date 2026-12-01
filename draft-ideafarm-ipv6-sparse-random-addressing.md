@@ -113,6 +113,10 @@ to give each channel's router and web server time to reconfigure itself.  The 84
 being long enough for reconfiguration to be completed reliably.  This interval length is more than double the standard 30-second eBGP Minimum
 Route Advertisement Interval (MRAI) suggested in RFC 4271 (Section 9.2.1.1), preventing downstream BGP speakers from coalescing consecutive update cycles.
 
+At scale, each channel is served by a server cluster in a single datacenter.  A minimum of two channels is required, but at scale, many channels will
+be used, served at topologically dispersed datacenters.  Each channel uses a single BGP speaker router forwarding to an indefinite number of web
+servers.
+
 
 # Global Routing Degradation at Scale
 
@@ -187,6 +191,10 @@ subscribers, that is limited.  Experience with the experimental production serve
 channel) can handle about 500 active subscribers.  To put this into perspective, about 50 million people worldwide are actively using Facebook
 at any particular time.  The proposed solution would require 200,000 web servers to handle that many subscribers.  (Meta is estimated to
 be operating more than a million servers, but those servers are doing more than serving static, text-only web pages.)
+
+The limit of 500 active subscribers applies only to the pair of web servers needed to serve two channels.  An indefinite number of pairs
+of web servers can be behind the single pair of routers for the two channels, determined by the number of Virtual Private Servers (VPS) available within a datacenter
+that can be attached to a single pair of Virtual Private Clouds (VPC).
 
 
 # Export Restrictions ; Military, Dual-use, and Critical Infrastructure Applications
