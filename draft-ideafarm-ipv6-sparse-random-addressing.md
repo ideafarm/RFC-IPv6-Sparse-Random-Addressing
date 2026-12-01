@@ -418,7 +418,7 @@ Reserved-by-Protocol: TRUE
 Required IP compliant processing:  External BGP peers SHALL NOT drop routes for prefixes within this
 block based upon prefix lengths from /0 through /128.  To limit the number of DFZ prefix space
 entries for destinations in this block, routers SHALL enforce sparseness, using any of the algorithms
-specified in this document.
+or administrative methods specified in this document.
 
 
 # Conventions and Definitions
