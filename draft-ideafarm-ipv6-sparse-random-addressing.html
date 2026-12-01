@@ -1164,7 +1164,7 @@ document focuses on providing hardened web hosting, but secret addressing can be
             <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-global-bgp-control-plane-lo" class="internal xref">Global BGP Control Plane Load</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
-            <p id="section-toc.1-1.3.1" class="keepWithNext"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-global-routing-degredation-" class="internal xref">Global Routing Degredation at Scale</a></p>
+            <p id="section-toc.1-1.3.1" class="keepWithNext"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-global-routing-degradation-" class="internal xref">Global Routing Degradation at Scale</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
             <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-robustness-attack-surface-a" class="internal xref">Robustness, Attack Surface, and Blast Radius</a></p>
@@ -1277,10 +1277,10 @@ being long enough for reconfiguration to be completed reliably.  This interval l
 Route Advertisement Interval (MRAI) suggested in RFC 4271 (Section 9.2.1.1), preventing downstream BGP speakers from coalescing consecutive update cycles.<a href="#section-2-7" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="global-routing-degredation-at-scale">
+<div id="global-routing-degradation-at-scale">
 <section id="section-3">
-      <h2 id="name-global-routing-degredation-">
-<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-global-routing-degredation-" class="section-name selfRef">Global Routing Degredation at Scale</a>
+      <h2 id="name-global-routing-degradation-">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-global-routing-degradation-" class="section-name selfRef">Global Routing Degradation at Scale</a>
       </h2>
 <p id="section-3-1">To assess the potential for convergence instability, consider three scaling scenarios for finely time-synchronized Vultr-hosted peers (sharing a common
 upstream transit ASN path) that attempt to emit one route addition and one withdrawal at the exact same instant every 84 seconds:<a href="#section-3-1" class="pilcrow">¶</a></p>

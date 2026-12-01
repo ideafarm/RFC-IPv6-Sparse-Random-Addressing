@@ -81,7 +81,7 @@ Table of Contents
 
    1.  Target Audience, Problem, Solution
    2.  Global BGP Control Plane Load
-   3.  Global Routing Degredation at Scale
+   3.  Global Routing Degradation at Scale
    4.  Robustness, Attack Surface, and Blast Radius
    5.  Limitations
    6.  Export Restrictions ; Military, Dual-use, and Critical
@@ -200,7 +200,7 @@ Table of Contents
    suggested in RFC 4271 (Section 9.2.1.1), preventing downstream BGP
    speakers from coalescing consecutive update cycles.
 
-3.  Global Routing Degredation at Scale
+3.  Global Routing Degradation at Scale
 
    To assess the potential for convergence instability, consider three
    scaling scenarios for finely time-synchronized Vultr-hosted peers
