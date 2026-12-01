@@ -44,10 +44,11 @@ The 128-bit IPv6 address space is vast.  Sparse random secret addressing can def
 facilitate paid-access websites, and create accountability to establish the rule of law on the Internet.  Address secrecy is
 achieved by embedding three time-based passwords within the advertised prefix and Interface Identifier (IID) portions.
 
-The passwords are calculated using unique secrets provisioned to each subscriber.  Route secrecy is achieved by rotating a set
-of advertised routes every 84 seconds, creating a race that bad actors can't win.  Sparseness prevents attack packets from reaching
-the web servers.  Uniqueness creates accountability.  An orthogonally hardened fallback system deprives the attacker of any chance
-to inflict harm. This document focuses on providing hardened web hosting, but secret addressing can be applied more generally.
+The passwords are calculated using unique secrets provisioned to each subscriber.  Route secrecy is achieved by advertising sixteen /48 prefixes
+drawn randomly from a /36 delegation, updated every 84 seconds by a single First In First Out (FIFO) add+withdraw Border Gateway
+Protocol (BGP) message, creating a race that bad actors can't win.  Sparseness prevents attack packets from reaching the web servers.
+Uniqueness creates accountability.  An orthogonally hardened fallback system deprives the attacker of any chance to inflict harm. This
+document focuses on providing hardened web hosting, but secret addressing can be applied more generally.
 
 
 --- middle
