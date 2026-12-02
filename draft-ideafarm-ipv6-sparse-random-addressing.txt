@@ -4,8 +4,8 @@
 
 IP Version 6 Working Group                                W. O. Ideafarm
 Internet-Draft                                              IDEAFARM.COM
-Intended status: Informational                           1 December 2026
-Expires: 4 June 2027
+Intended status: Informational                           2 December 2026
+Expires: 5 June 2027
 
 
                   IPv6 Sparse Random Secret Addressing
@@ -64,7 +64,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 4 June 2027.
+   This Internet-Draft will expire on 5 June 2027.
 
 Copyright Notice
 
@@ -254,7 +254,7 @@ Table of Contents
    hosting at niche scale with negligible impact on BGP convergence.
    Increases in the number of subscribers to mass market levels would
    not impact BGP as long as capacity is added by increasing the number
-   of web servers behind each BGP speaker router.  In might be possible
+   of web servers behind each BGP speaker router.  It might be possible
    to adequately service all eight billion humans using a single pair of
    channels.  But even if that is possible, the optimal number of
    channels increases to at least several hundred, in order to exploit
