@@ -167,6 +167,14 @@ During a significant attack on the primary system, all BGP routes are withdrawn,
 secret prefixes that an attacker can discover only by sniffing a subscriber's wire.  This level of address secrecy is made
 possible for both the primary and the fallback systems by the use of time-based shared secrets to calculate prefixes and IID's.
 
+The proposed solution is inherently vulnerable to prefix hijacking, since, to avoid RPKI cache churn, a single ROI is used, bound
+to the /36 and authorizing up to /48.  The experimental production implementation mitigates this exposure by using Autonomous System Provider Authorizations (ASPA)
+to prevent origin spoofing, restricts the issuance of Transport Layer Security (TLS) certificates to the dns01 method and to a particular Certificate Authority (CA),
+and uses a secured custom Domain Name System (DNS) server that is coded to refuse to authenticate for any unexpected domain.
+The fallback system does not use addresses in this block.  The primary system normally uses HTTPS so would detect a rogue server.
+Even when the primary system is communicating in-the-clear, using "address mode" (HTTP), with a particular client key program,
+that program can authenticate the server that it is peering with.
+
 The combination of the two orthogonal systems is largely redundant, with each system, by standing ready to step in, serving
 to discourage an attack on the other system.  An attacker who is able to monitor BGP knows that an expensive, vigorous attack
 on advertised prefixes will merely result in clients switching to the fallback system, which can only be attacked by infiltrating
