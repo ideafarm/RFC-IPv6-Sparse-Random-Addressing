@@ -70,7 +70,7 @@ norms in which occasional outages reinforce collective threat awareness and galv
 This document proposes a mechanism for keeping addresses secret without changing the current system of decentralized routing.
 This fundamental change will be opposed by entities who have a vested interest in maintaining the status quo.
 As with any innovation, the proposed solution will have many diffuse beneficiaries and a small number of highly motivated opponents.
-So this document is written for these audiences:
+So this document is written for:
 
 1. Any network administrator investigating why a BGP update occurs every 84 seconds for prefixes within 2602:ff03::/36.
 2. Network engineers whose company would benefit from elimination of DDOS attacks.
