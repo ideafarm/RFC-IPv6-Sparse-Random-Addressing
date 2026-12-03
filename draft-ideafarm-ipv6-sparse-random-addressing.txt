@@ -4,8 +4,8 @@
 
 IP Version 6 Working Group                                W. O. Ideafarm
 Internet-Draft                                              IDEAFARM.COM
-Intended status: Informational                           2 December 2026
-Expires: 5 June 2027
+Intended status: Informational                           3 December 2026
+Expires: 6 June 2027
 
 
                   IPv6 Sparse Random Secret Addressing
@@ -64,7 +64,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 5 June 2027.
+   This Internet-Draft will expire on 6 June 2027.
 
 Copyright Notice
 
@@ -128,14 +128,16 @@ Table of Contents
    number of highly motivated opponents.  So this document is written
    for these audiences:
 
-   *  Any network administrator investigating why a BGP update occurs
-      every 84 seconds for prefixes within 2602:ff03::/36.
+   (A) Any network administrator investigating why a BGP update occurs
+   every 84 seconds for prefixes within 2602:ff03::/36.  (B) Network
+   engineers whose company would benefit from elimination of DDOS
+   attacks.  (C) Any company who would benefit from a killer app that
+   will accelerate migration to IPv6 from IPv4.
 
-   *  Network engineers whose company would benefit from elimination of
-      DDOS attacks.
-
-   *  Any company who would benefit from a killer app that will
-      accelerate migration to IPv6 from IPv4.
+   This document is written primarily for audience (A), so begins with a
+   detailed technical discussion.  Readers who are not familiar with, or
+   not presently interested in, technical detail can skip to the
+   "Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses" section.
 
 2.  Global BGP Control Plane Load
 
