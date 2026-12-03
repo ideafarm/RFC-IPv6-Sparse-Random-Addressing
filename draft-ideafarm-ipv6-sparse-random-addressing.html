@@ -1550,14 +1550,17 @@ the costs, then it would be "penny wise and pound foolish" to fail to make the n
       </h2>
 <p id="section-12-1">Reserving a block of addresses for IPv6 Sparse Random Secret Addressing would enable the global routing
 of prefixes longer than /48 while continuing to constrain growth of the DFZ prefix space.  Sparseness
-<span class="bcp14">MUST</span> be enforced, but <span class="bcp14">SHOULD NOT</span> be enforced in hardware since enforcement can be done administratively.
+<span class="bcp14">MUST</span> be enforced, but <span class="bcp14">MUST NOT</span> be enforced in hardware since (1) enforcement can be done administratively,
+and (2) any real-time, algorithmic enforcement would defeat the purpose of sparseness by enabling a bad
+actor to calculate which addresses are not available for use.
+.
 When a Regional Internet Registry (RIR) delegates a block within the space reserved for sparse addresses,
 anyone can monitor its footprint in the DFZ and report abuse.  Abuse can be defined as use of more than X
 percent of the addresses in the delegation; there is no need to enforce pattern regularity.  There is also
 no need to enforse sparseness in real time as long as there is a penalty for abuse, such as loss of the
 delegation.  This warrants further discussion.<a href="#section-12-1" class="pilcrow">¶</a></p>
-<p id="section-12-2">If, however, there is a need to enforce sparseness in real time, one simple algorithm for enforcing sparseness in hardware
-would be to globally route a prefix of any length but to require each prefix to be nibble-wise unique, byte-wise unique, or word-wise unique.  For example, if
+<p id="section-12-2">Arguendo, consider one simple algorithm for enforcing sparseness in hardware in real-time.
+Hardware globally routes a prefix of any length requires each prefix to be nibble-wise unique, byte-wise unique, or word-wise unique.  For example, if
 the prefix<a href="#section-12-2" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-12-3">
 <pre>
@@ -1582,12 +1585,15 @@ the prefix<a href="#section-12-2" class="pilcrow">¶</a></p>
 1111:2222:3333:4444:5555:6666::/96
 </pre><a href="#section-12-9" class="pilcrow">¶</a>
 </div>
-<p id="section-12-10">The algorithm chosen <span class="bcp14">SHOULD</span> be simple to enforce and <span class="bcp14">SHOULD</span> allow any address X to be routable, but for each
-address X that is routable, N easily identifiable addresses nearby <span class="bcp14">MUST</span> become unroutable, where "nearby" means within the same
-delegation block.  The proposed schemes above <span class="bcp14">MAY</span> be implemented using modulo arithmetic.<a href="#section-12-10" class="pilcrow">¶</a></p>
-<p id="section-12-11">There is no benefit from reserving a block for sparse secret addresses unless longer addresses are given global routability
-within that block, and this <span class="bcp14">SHOULD NOT</span> be done without enforcing sparseness in some standard way, either administratively
-or in hardware, or both.  Further discussion is warranted.<a href="#section-12-11" class="pilcrow">¶</a></p>
+<p id="section-12-10">Hardware allows any address X to be routable, but for each address X that is routable, N easily identifiable addresses
+nearby become unroutable, where "nearby" means within the same
+delegation block.  The algorithm is implemented using modulo arithmetic.<a href="#section-12-10" class="pilcrow">¶</a></p>
+<p id="section-12-11">The problem with limiting DFZ prefix space in this way is that if a router can calculate it, so can a bad actor.<a href="#section-12-11" class="pilcrow">¶</a></p>
+<p id="section-12-12">There is no benefit from reserving a block for sparse secret addresses unless longer addresses are given global routability
+within that block, and this <span class="bcp14">SHOULD NOT</span> be done without enforcing sparseness in some standard way and <span class="bcp14">MUST NOT</span> be done in
+a way that enables the calculation of deactivated addresses in real time.  For these reasons, sparseness <span class="bcp14">SHOULD</span> BE enforced
+by imposing a limit of X percent of the delegated block, calculated as an average over samples taken over a long period,
+such as a month.  Further discussion is warranted.<a href="#section-12-12" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana-considerations">
