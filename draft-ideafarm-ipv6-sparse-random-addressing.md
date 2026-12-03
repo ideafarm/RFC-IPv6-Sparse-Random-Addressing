@@ -384,15 +384,18 @@ the costs, then it would be "penny wise and pound foolish" to fail to make the n
 
 Reserving a block of addresses for IPv6 Sparse Random Secret Addressing would enable the global routing
 of prefixes longer than /48 while continuing to constrain growth of the DFZ prefix space.  Sparseness
-MUST be enforced, but SHOULD NOT be enforced in hardware since enforcement can be done administratively.
+MUST be enforced, but MUST NOT be enforced in hardware since (1) enforcement can be done administratively,
+and (2) any real-time, algorithmic enforcement would defeat the purpose of sparseness by enabling a bad
+actor to calculate which addresses are not available for use.
+.
 When a Regional Internet Registry (RIR) delegates a block within the space reserved for sparse addresses,
 anyone can monitor its footprint in the DFZ and report abuse.  Abuse can be defined as use of more than X
 percent of the addresses in the delegation; there is no need to enforce pattern regularity.  There is also
 no need to enforse sparseness in real time as long as there is a penalty for abuse, such as loss of the
 delegation.  This warrants further discussion.
 
-If, however, there is a need to enforce sparseness in real time, one simple algorithm for enforcing sparseness in hardware
-would be to globally route a prefix of any length but to require each prefix to be nibble-wise unique, byte-wise unique, or word-wise unique.  For example, if
+Arguendo, consider one simple algorithm for enforcing sparseness in hardware in real-time.
+Hardware globally routes a prefix of any length requires each prefix to be nibble-wise unique, byte-wise unique, or word-wise unique.  For example, if
 the prefix
 
     1111:2222:3333:4444:5555:6666:7777::/112
@@ -409,13 +412,17 @@ and word-wise uniqueness would bar advertisement of any other prefix beginning w
 
     1111:2222:3333:4444:5555:6666::/96
 
-The algorithm chosen SHOULD be simple to enforce and SHOULD allow any address X to be routable, but for each
-address X that is routable, N easily identifiable addresses nearby MUST become unroutable, where "nearby" means within the same
-delegation block.  The proposed schemes above MAY be implemented using modulo arithmetic.
+Hardware allows any address X to be routable, but for each address X that is routable, N easily identifiable addresses
+nearby become unroutable, where "nearby" means within the same
+delegation block.  The algorithm is implemented using modulo arithmetic.
+
+The problem with limiting DFZ prefix space in this way is that if a router can calculate it, so can a bad actor.
 
 There is no benefit from reserving a block for sparse secret addresses unless longer addresses are given global routability
-within that block, and this SHOULD NOT be done without enforcing sparseness in some standard way, either administratively
-or in hardware, or both.  Further discussion is warranted.
+within that block, and this SHOULD NOT be done without enforcing sparseness in some standard way and MUST NOT be done in
+a way that enables the calculation of deactivated addresses in real time.  For these reasons, sparseness SHOULD BE enforced
+by imposing a limit of X percent of the delegated block, calculated as an average over samples taken over a long period,
+such as a month.  Further discussion is warranted.
 
 
 # IANA Considerations
