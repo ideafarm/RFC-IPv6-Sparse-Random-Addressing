@@ -128,13 +128,16 @@ Table of Contents
    number of highly motivated opponents.  So this document is written
    for these audiences:
 
-   A.  Any network administrator investigating why a BGP update occurs
-   every 84 seconds for prefixes within 2602:ff03::/36.  B.  Network
-   engineers whose company would benefit from elimination of DDOS
-   attacks.  C.  Any company who would benefit from a killer app that
-   will accelerate migration to IPv6 from IPv4.
+   1.  Any network administrator investigating why a BGP update occurs
+       every 84 seconds for prefixes within 2602:ff03::/36.
 
-   This document is written primarily for audience (A), so begins with a
+   2.  Network engineers whose company would benefit from elimination of
+       DDOS attacks.
+
+   3.  Any company who would benefit from a killer app that will
+       accelerate migration to IPv6 from IPv4.
+
+   This document is written primarily for audience (1), so begins with a
    detailed technical discussion.  Readers who are not familiar with, or
    not presently interested in, technical detail can skip to the
    "Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses" section.
