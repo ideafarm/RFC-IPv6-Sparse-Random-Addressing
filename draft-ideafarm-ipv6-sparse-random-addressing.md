@@ -72,9 +72,12 @@ This fundamental change will be opposed by entities who have a vested interest i
 As with any innovation, the proposed solution will have many diffuse beneficiaries and a small number of highly motivated opponents.
 So this document is written for these audiences:
 
-* Any network administrator investigating why a BGP update occurs every 84 seconds for prefixes within 2602:ff03::/36.
-* Network engineers whose company would benefit from elimination of DDOS attacks.
-* Any company who would benefit from a killer app that will accelerate migration to IPv6 from IPv4.
+(A) Any network administrator investigating why a BGP update occurs every 84 seconds for prefixes within 2602:ff03::/36.
+(B) Network engineers whose company would benefit from elimination of DDOS attacks.
+(C) Any company who would benefit from a killer app that will accelerate migration to IPv6 from IPv4.
+
+This document is written primarily for audience (A), so begins with a detailed technical discussion.  Readers who are not familiar
+with, or not presently interested in, technical detail can skip to the "Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses" section.
 
 
 # Global BGP Control Plane Load
