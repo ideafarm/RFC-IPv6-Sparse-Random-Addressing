@@ -126,7 +126,7 @@ Table of Contents
    interest in maintaining the status quo.  As with any innovation, the
    proposed solution will have many diffuse beneficiaries and a small
    number of highly motivated opponents.  So this document is written
-   for these audiences:
+   for:
 
    1.  Any network administrator investigating why a BGP update occurs
        every 84 seconds for prefixes within 2602:ff03::/36.
