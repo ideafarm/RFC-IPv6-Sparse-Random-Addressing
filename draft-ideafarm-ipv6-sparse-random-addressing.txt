@@ -307,7 +307,8 @@ Table of Contents
    rogue server.  Even when the primary system is communicating in-the-
    clear, using "address mode" (HTTP), with a particular client key
    program, that program can authenticate the server that it is peering
-   with.
+   with, by verifying that the server knows a time-based password used
+   only for that purpose.
 
    The combination of the two orthogonal systems is largely redundant,
    with each system, by standing ready to step in, serving to discourage
