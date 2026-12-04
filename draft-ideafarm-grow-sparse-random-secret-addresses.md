@@ -26,8 +26,8 @@ venue:
   type: "Working Group"
   mail: "grow@ietf.org"
   arch: "https://mailarchive.ietf.org/arch/browse/grow"
-  github: "ideafarm/RFC-IPv6-Sparse-Random-Addressing"
-  latest: "https://ideafarm.github.io/RFC-IPv6-Sparse-Random-Addressing/draft-ideafarm-grow-sparse-random-secret-addresses.html"
+  github: "ideafarm/RFC-IPv6-Sparse-Random-Secret-Addresses"
+  latest: "https://ideafarm.github.io/RFC-IPv6-Sparse-Random-Secret-Addresses/draft-ideafarm-grow-sparse-random-secret-addresses.html"
 
 author:
  -
