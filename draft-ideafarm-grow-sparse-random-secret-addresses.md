@@ -150,13 +150,17 @@ peers, at which point sustained RIB-to-FIB programming throughput becomes the li
 
 The proposed solution has the capacity to introduce hardened web hosting at niche scale with negligible impact on BGP convergence.  Increases in the number
 of subscribers to mass market levels would not impact BGP as long as capacity is added by increasing the number of web servers behind each BGP speaker router.
-It might be possible to adequately service all eight billion humans using a single pair of channels.  But even if that is possible, the optimal number of
-channels increases to at least several hundred, in order to exploit BGP propogation delays and to harden the system against route hijacking.  In such a scenario,
-the "client key" program that each subscriber uses would be smart enough to monitor the status of all channels and to use whichever channel is currently
-providing the lowest latency.
+The experimental production implementation can scale to 125 web server pairs per router pair, with each web server pair able to handle about 500
+active users.  So each cluster can service about 62,500 active subscribers.  If every one of the eight billion humans alive were to be active, say during
+a global catastrophe, that would require 256,000 routers (BGP speakers).
 
-However, any massive upscaling in the number of channels to achieve some unknown technical objective would require a transformative upgrade in routing hardware.
+Even if the TAM is only niche, the optimal number of channels is at least several hundred, in order to exploit BGP propogation delays and to harden the system
+against route hijacking.  In such a scenario, the "client key" program that each subscriber uses would be smart enough to monitor the status of all channels and
+to use whichever channel is currently providing the lowest latency.
 
+These estimates arise from the assumption that each web server can only handle 500 active subscribers, due to administration of constantly changing IPv6
+addresses bound to the network interface.  Further experimentation and architectural innovation might reveal that the limit is much higher, which would
+proportionately reduce the number of channels (BGP speaker routers) required.
 
 # Robustness, Attack Surface, and Blast Radius
 
