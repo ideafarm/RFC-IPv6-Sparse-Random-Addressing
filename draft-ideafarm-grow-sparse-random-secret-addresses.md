@@ -3,27 +3,31 @@ title: "IPv6 Sparse Random Secret Addresses"
 abbrev: "Secret Addresses"
 category: info
 
-docname: draft-ideafarm-ipv6-sparse-random-addressing-latest
+docname: draft-ideafarm-grow-sparse-random-secret-addresses-latest
 submissiontype: independent  # also: "IETF" "independent", "editorial", "IAB", or "IRTF"
 number:
 date:
 # consensus: true
 v: 3
 area: "Internet"
-workgroup: "IP Version 6 Working Group"
+workgroup: "Global Routing Operations Working Group"
 keyword:
+ - dfz
+ - dfz size
+ - size
+ - churn
+ - convergence
+ - stability
+ - flapping
+ - ddos
  - ipv6
- - address exhaustion
- - route flapping
- - bgp update
- - dfz growth
 venue:
-  group: "IP Version 6 Working Group"
+  group: "Global Routing Operations Working Group"
   type: "Working Group"
-  mail: "ipv6@ietf.org"
-  arch: "https://mailarchive.ietf.org/arch/browse/ipv6"
+  mail: "grow@ietf.org"
+  arch: "https://mailarchive.ietf.org/arch/browse/grow"
   github: "ideafarm/RFC-IPv6-Sparse-Random-Addressing"
-  latest: "https://ideafarm.github.io/RFC-IPv6-Sparse-Random-Addressing/draft-ideafarm-ipv6-sparse-random-addressing.html"
+  latest: "https://ideafarm.github.io/RFC-IPv6-Sparse-Random-Addressing/draft-ideafarm-grow-sparse-random-secret-addresses.html"
 
 author:
  -
