@@ -63,7 +63,7 @@ document focuses on providing hardened web hosting, but secret addresses can be 
 This document is written primarily for network architects deploying the Border Gateway Protocol (BGP) who
 see the need to harden the global Internet against Artificial Intelligence (AI)-assisted attacks on servers, yet must ensure
 that such hardening is done at a reasonable operational and capital cost and in a way that does not degrade routing stability when deployed
-at scale. BGP convergence must not be destabilized, and the size of the DFZ prefix space, along with the cost of
+at scale. BGP convergence must not be destabilized, and the size of the Default Free Zone (DFZ) prefix space, along with the cost of
 carrier-grade forwarding hardware and energy, must not rise unreasonably relative to the benefits gained.
 
 The proposed solution deprives would-be attackers of both ability and incentive, and even inverts the
@@ -103,7 +103,7 @@ will occasionally be sent as separate messages.  The rhythm of BGP updates is co
 prefixes are withdrawn for several hours if a major volumetric attack is detected, so there is no attack or act-of-God scenario in which a
 destabilizing feedback loop can arise.
 
-Each /48 is a single-homed, unicast, non-transit leaf prefix entering the global Default-Free Zone (DFZ) through a single Origin ASN.
+Each /48 is a single-homed, unicast, non-transit leaf prefix entering the global DFZ through a single Origin ASN.
 The announcement of each /48, and scheduled withdrawal 22.4 minutes later, is completely isolated to that Network Layer Reachability
 Information (NLRI) and does not trigger BGP path exploration, multihomed tie-breaking, or RPKI cache churn.  Each lifecycle event incurs
 only a single Adj-RIB-In, Loc-RIB, and FIB insertion and deletion across global DFZ routers, generating zero cross-prefix route recalculation,
