@@ -44,7 +44,7 @@ informative:
 
 --- abstract
 
-The 128-bit IPv6 address space is vast.  Sparse random secret addressing can defeat Distributed Denial of Service (DDoS) attacks,
+The 128-bit IPv6 address space is vast.  Sparse random secret addresses can defeat Distributed Denial of Service (DDoS) attacks,
 facilitate paid-access websites, and create accountability to establish the rule of law on the Internet.  Address secrecy is
 achieved by embedding three time-based passwords within the advertised prefix and Interface Identifier (IID) portions.
 
@@ -52,7 +52,7 @@ The passwords are calculated using unique secrets provisioned to each subscriber
 drawn randomly from a /36 delegation, updated every 84 seconds by a single First In First Out (FIFO) add+withdraw Border Gateway
 Protocol (BGP) message, creating a race that bad actors can't win.  Sparseness prevents attack packets from reaching the web servers.
 Uniqueness creates accountability.  An orthogonally hardened fallback system deprives the attacker of any chance to inflict harm. This
-document focuses on providing hardened web hosting, but secret addressing can be applied more generally.
+document focuses on providing hardened web hosting, but secret addresses can be applied more generally.
 
 
 --- middle
@@ -111,7 +111,7 @@ zero inter-AS path exploration, and zero RPKI repository or RPKI-to-Router (RTR)
 /48 will have been withdrawn 84 seconds earlier. Under best practice Route Flap Damping (RFD) settings (RIPE-580), the probability of
 suppression is astronomically small. To eliminate the need to maintain and secretly communicate state, nothing is done to prevent such collisions.
 
-Deploying sparse random addressing in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
+Deploying sparse random addresses in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
 would place a new processing burden on the global BGP system, but that burden is optimized to be trivial.  Further discussion is warranted.
 
 For simplicity, this document presents the proposed solution as implemented with a single router and a single web server.  But the experimental
@@ -221,12 +221,13 @@ that can be attached to a single pair of Virtual Private Clouds (VPC).
 
 # Export Restrictions ; Military, Dual-use, and Critical Infrastructure Applications
 
-The original published draft of this document placed "IPv6 Sparse Random Addressing" into the public domain on January 16, 2026.
+The original published draft of this document (https://datatracker.ietf.org/doc/html/draft-ideafarm-ipv6-sparse-random-addressing-00) placed
+"IPv6 Sparse Random Addressing" into the public domain on January 16, 2026.
 The experimental production implementation is protected by trade secret law.  That implementation uses a custom C++ programming environment
 that is also a trade secret.  Neither this document nor any of the trade secret software uses technology that is subject to
 Export Administration Regulations (EAR). (US 15 eCFR 734.7-8, 15 eCFR Part 774)
 
-IPv6 Sparse Random Secret Addressing is dual-use technology with military and critical infrastructure applications.
+IPv6 Sparse Random Secret Addresses is dual-use technology with military and critical infrastructure applications.
 The experimental production implementation will not, at least initially, be suitable for high-stakes applications, including applications
 for which a processing failure could lead to loss of life or property.
 
@@ -238,7 +239,7 @@ code, and this was done solely at own expense over a 35 year period.
 
 The experimental production implementation of the proposed solution uses twelve inexpensive VPS and a single /36 address block for the primary system, including
 order fulfillment.  If
-IPv6 Sparse Random Secret Addressing is deployed at scale globally, this will likely be done, not by individual content
+IPv6 Sparse Random Secret Addresses is deployed at scale globally, this will likely be done, not by individual content
 creators who would each need a /36 block, but by suppliers in a competitive market for such hosting services.  The system is far more complex than
 just spinning up a web server, and there are significant economies of scale, driven primarily by attack mitigation:
 First, the need to stay one step ahead of AI-driven attack technology is a fixed expense.  Second, for given mitigation
@@ -327,17 +328,17 @@ facts.  First, the space is so vast that, even with current routing practice, ev
 planet can be given a /36 prefix for exclusive use, and each such block contains 4096 routable
 blocks (blocks that use a 48 bit prefix), since 12 bits are available for randomizing
 the prefix.  Second, the Regional Internet Registries (RIR)'s can reserve a portion of the address space for sparse random
-addressing in a way that permits routers to enforce a requirement that routes in that space are
+addresses in a way that permits routers to enforce a requirement that routes in that space are
 sparse.  This would enable routers to treat much longer prefixes as globally routable in that
 space.  (In that space, the number of routes in the DFZ prefix space would be constrained by
 enforced sparseness rather than prefix length.)  It might take several years for such prefixes
-to become reliably routable, but after that transition, sparse random addressing would no longer
-require prefixes shorter than /48.  So sparse random addressing would not, long term, create an
+to become reliably routable, but after that transition, sparse random addresses would no longer
+require prefixes shorter than /48.  So sparse random addresses would not, long term, create an
 address exhaustion concern.
 
 Explosive growth of the DFZ prefix space, not address exhaustion, will likely be what constrains
 use of the vast IPv6 address space.  Even if prefixes longer than 48 bits are dropped, that leaves up
-to 281 trillion prefixes requiring global routability.  Sparse random addressing does not necessarily
+to 281 trillion prefixes requiring global routability.  Sparse random addresses does not necessarily
 increase the number of prefixes advertised, but an implementation that uses secret prefixes will, because multiple prefixes must
 be advertised and rotated, which will increase the number of prefixes in the DFZ prefix space.
 
@@ -351,7 +352,7 @@ If these benefits are viewed as significant, the Internet community can then dis
 processing cost it is willing to bear, in the form of more expensive routers and higher energy consumption, to
 obtain those benefits.
 
-Sparse Random Secret Addressing, which can only be done with IPv6, is the "killer app" that will drive universal migration to IPv6.
+Sparse Random Secret Addresses, which can only be done with IPv6, is the "killer app" that will drive universal migration to IPv6.
 This is not because we will run out of IPv4 addresses.  It is because we will run out of patience.  Our decentralized
 routing scheme emerged at a time when the early Internet serviced closely knit, collegial academics and researchers.
 Today's global Internet is not a place of collegiality and kumbaya brotherhood; it is a literal battlefield
@@ -362,7 +363,7 @@ known address, to which anyone else, could send packets.  Today, to deal with ba
 scrubbing farms, and other Rube Goldberg contraptions, and network specialists debate how emerging AI technology will change
 the balance of power between the firefighters and the arsonists.  The fundamental problem is that addresses are not secret,
 so anyone on the planet can, at trivial cost, send a deluge of nastygrams to anyone else.  With Sparse Random
-Addressing, which can only be done with IPv6, addresses can be secret, the Gordian-Knot is cut, and the problem
+Addresses, which can only be done with IPv6, addresses can be secret, the Gordian-Knot is cut, and the problem
 is solved.
 
 
@@ -377,7 +378,7 @@ won't abandon their geopolitical objectives.  Scrubbing services providers will 
 this technology to preserve TAM.  So adoption of sparse secret
 address technology will likely encourage investment in development of new nefarious technologies to target
 intended victim entities in new ways, and pressure will be applied to RIR's and to other
-choke points /power centers in the Internet community to derail adoption of Sparse Random Secret Addressing.  If adoption
+choke points /power centers in the Internet community to derail adoption of Sparse Random Secret Addresses.  If adoption
 of the proposed solution has the effect of driving adoption of IPv6, entities who have a vested interest
 in preserving the IPv4+IPv6 status quo, including consulting networking specialists, will join those who
 have a vested interest in the current lawlessness to oppose change.
@@ -389,13 +390,13 @@ idea, and network engineers exhausted from continually "fighting fires" to keep 
 current Internet running might not have the capacity for caring about the big picture.  But, as any firefighter
 will tell you, extinguishing a fire requires big picture thinking.  In the big picture, establishing
 accountability and the rule of law within the global Internet will rid us all of the arsonists who keep
-us so busy, and IPv6 Sparse Random Secret Addressing will do that.  If in the big picture the benefits outweigh
+us so busy, and IPv6 Sparse Random Secret Addresses will do that.  If in the big picture the benefits outweigh
 the costs, then it would be "penny wise and pound foolish" to fail to make the necessary accommodations.
 
 
 # Enforcement of Sparseness
 
-Reserving a block of addresses for IPv6 Sparse Random Secret Addressing would enable the global routing
+Reserving a block of addresses for IPv6 Sparse Random Secret Addresses would enable the global routing
 of prefixes longer than /48 while continuing to constrain growth of the DFZ prefix space.  Sparseness
 MUST be enforced, but MUST NOT be enforced in hardware since (1) enforcement can be done administratively,
 and (2) any real-time, algorithmic enforcement would defeat the purpose of sparseness by enabling a bad
@@ -440,10 +441,10 @@ such as a month.  Further discussion is warranted.
 
 # IANA Considerations
 
-This document proposes that a /16 block be reserved for sparse random addressing:
+This document proposes that a /16 block be reserved for sparse random addresses:
 
 Block: 2003::/16
-Name: Sparse Random Secret Addressing
+Name: Sparse Random Secret Addresses
 RFC: [This document]
 Allocation Date: [TBD]
 Termination Date: N/A
@@ -475,7 +476,7 @@ of the text.  All claims regarding networking hardware capabilities originated f
 rather than from personal research or expertise.
 
 Thanks to the ARIN Regional Internet Registry for providing the IPv6 /36 block
-used in the experimental production implementation of IPv6 Sparse Random Secret Addressing.
+used in the experimental production implementation of IPv6 Sparse Random Secret Addresses.
 
 This document was formatted and uploaded to the IETF Datatracker database using the wonderful automation
 tool created by Martin Thomson, available at https://github.com/martinthomson/internet-draft-template .
