@@ -64,8 +64,8 @@ carrier-grade forwarding hardware and energy, must not rise unreasonably relativ
 
 The proposed solution deprives would-be attackers of both ability and incentive, and even inverts the
 attacker's payoff matrix, while adding only trivial computational, memory, and bandwidth burden to the global BGP control plane.
-Deterrence is achieved by combining (1) a hardened primary system, (2) an orthogonally hardened fallback system, and (3) operational and user
-norms in which occasional outages reinforce collective threat awareness and galvanize defensive vigilance.
+Deterrence is achieved by combining (1) a hardened primary system, (2) an orthogonally hardened "trust circle" fallback system, and (3) operational and user
+norms in which occasional outages reinforce collective threat awareness and galvanize defensive vigilance, further hardening the fallback system.
 
 This document proposes a mechanism for keeping addresses secret without changing the current system of decentralized routing.
 This fundamental change will be opposed by entities who have a vested interest in maintaining the status quo.
