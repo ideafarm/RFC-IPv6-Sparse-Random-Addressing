@@ -1,6 +1,6 @@
 ---
-title: "IPv6 Sparse Random Secret Addressing"
-abbrev: "Secret Addressing"
+title: "IPv6 Sparse Random Secret Addresses"
+abbrev: "Secret Addresses"
 category: info
 
 docname: draft-ideafarm-ipv6-sparse-random-addressing-latest
