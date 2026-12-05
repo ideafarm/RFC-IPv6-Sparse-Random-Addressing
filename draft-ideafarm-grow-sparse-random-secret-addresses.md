@@ -123,7 +123,7 @@ being long enough for reconfiguration to be completed reliably.  This interval l
 Route Advertisement Interval (MRAI) suggested in RFC 4271 (Section 9.2.1.1), preventing downstream BGP speakers from coalescing consecutive update cycles.
 
 At scale, each channel is served by a server cluster in a single datacenter.  A minimum of two channels is required, but at scale, many channels will
-be used, served at topologically dispersed datacenters.  Each channel "cluster" contains a single BGP speaker router forwarding to an indefinite number of web
+be used, served at topologically dispersed datacenters.  Each channel "cluster" contains a single BGP speaker router forwarding to up to 125 web
 servers over a Virtual Private Cloud (VPC) Local Area Network (LAN) within a single datacenter.
 
 
