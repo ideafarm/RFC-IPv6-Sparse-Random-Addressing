@@ -183,7 +183,7 @@ by restricting the issuance of Transport Layer Security (TLS) certificates to th
 and by using a secured custom Domain Name System (DNS) server that is coded to refuse to authenticate for any unexpected domain.
 The fallback system does not use addresses in this block.  The primary system normally uses HTTPS so would detect a rogue server.
 Even when the primary system is communicating in-the-clear, using "address mode" (HTTP), with a particular client key program,
-that program can authenticate the server that it is peering with, by verifying that the server knows a time-based password used
+that program authenticates (future) the server that it is peering with, by verifying that the server knows a time-based password used
 only for that purpose.
 
 The combination of the two orthogonal systems is largely redundant, with each system, by standing ready to step in, serving
