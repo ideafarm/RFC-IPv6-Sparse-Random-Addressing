@@ -271,7 +271,8 @@ to purchase a subscription, each person must present an identification document 
 processor's automated identity and liveness verification system.  Each accepted subscriber has a verified legal identity and
 is subject to civil and criminal jurisdiction, and must also establish trustworthiness by participating in a small trust-circle group of
 subscribers.  But once granted access and accepted as trustworthy, subscribers enjoy a social experience that is quite
-unlike anything possible on the conventional, unauthenticated, open-access WWW.
+unlike anything possible on the conventional, unauthenticated, open-access WWW.  Such a, "you get what you pay for", proposition
+must overcome the current, "I want it to be free and I don't mind being brainwashed with advertising", youth culture.
 
 
 # Cutting the Gordian Knot: Secret Time-Based IPv6 Addresses
