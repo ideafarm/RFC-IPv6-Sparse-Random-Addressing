@@ -446,7 +446,8 @@ There is no benefit from reserving a block for sparse secret addresses unless lo
 within that block, and this SHOULD NOT be done without enforcing sparseness in some standard way and MUST NOT be done in
 a way that enables the calculation of deactivated addresses in real time.  For these reasons, sparseness MUST BE enforced
 administratively, and SHOULD BE enforced by imposing a limit of X percent of the delegated block, calculated as an average
-over samples taken over a long period, such as a month.  Further discussion is warranted.
+over samples taken over a long period, such as a month.  Further discussion is warranted, including the identification
+of other administrative methods for constraining DFZ space growth in the reserved block.
 
 
 # IANA Considerations
@@ -466,8 +467,8 @@ Reserved-by-Protocol: TRUE
 
 Required IP compliant processing:  External BGP peers SHALL NOT drop routes for prefixes within this
 block based upon prefix lengths from /0 through /128.  To limit the number of DFZ prefix space
-entries for destinations in this block, routers SHALL enforce sparseness, using any of the algorithms
-or administrative methods specified in this document.
+entries for destinations in this block, routers SHALL enforce sparseness, using any of the
+administrative methods specified in this document.
 
 
 # Conventions and Definitions
