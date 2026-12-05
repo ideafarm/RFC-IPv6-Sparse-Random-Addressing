@@ -249,7 +249,7 @@ IPv6 Sparse Random Secret Addresses is deployed at scale globally, this will lik
 creators who would each need a /36 block, but by suppliers in a competitive market for such hosting services.  The system is far more complex than
 just spinning up a web server, and there are significant economies of scale, driven primarily by attack mitigation:
 First, the need to stay one step ahead of AI-driven attack technology is a fixed expense.  Second, for given mitigation
-technology, scaling up the number of server clusters makes the entire system more robust against attacks of a given
+technology, scaling up the number of server clusters (channels) makes the entire system more robust against attacks of a given
 intensity.  Early entrants, such as the experimental production implementation, will initially have a competitive advantage, but eventually the
 market will be dominated by whoever best delivers the features that users demand, because the economies of scale are
 not so great as to preserve a large supplier with an inferior product.
