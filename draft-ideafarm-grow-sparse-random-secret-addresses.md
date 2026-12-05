@@ -208,13 +208,13 @@ Migration of existing content, even simple static Hypertext Markup Language (HTM
 specify "[::1]", since the client key program functions as a proxy server.  The browser's "Back" and "Next" buttons are not useable, so the
 content must provide "Back" and "Next" buttons.  The experimental production implementation includes a content generation system that handles
 these issues and also imposes a standard, simple, mostly plain text page format.  Migration to the experimental production implementation always requires a complete
-rewrite, and all content other than plain text must be hosted elsewhere.
+rewrite, and for the experimental production implementation, all content other than plain text must be hosted elsewhere, as a matter of policy.
 
 Operating web servers hardened using the proposed solution will require orders of magnitude more server hardware.  With a conventional
 server listening to a single, published IPv6 (or IPv4) address, either network or CPU saturation will be the bottleneck limiting the
 capacity to serve pages to clients.  But with the proposed solution, each subscriber uses a unique IPv6 address to connect to the
-server, so the bottleneck is the server's capacity to manage all of the addresses, each of which changes every 84 seconds.  An address
-can be "just in time" registered on the network interface, so it is the number of active subscribers, not the total number of
+server, so the bottleneck is the server's capacity to manage all of the addresses, each of which changes every 84 seconds.  Each address
+is registered "just in time" (JIT) on the network interface, so it is the number of active subscribers, not the total number of
 subscribers, that is limited.  Experience with the experimental production server suggests that each pair of web servers (one for each
 channel) can handle about 500 active subscribers.  To put this into perspective, about 50 million people worldwide are actively using Facebook
 at any particular time.  The proposed solution would require 200,000 web servers to handle that many subscribers.  (Meta is estimated to
@@ -222,7 +222,7 @@ be operating more than a million servers, but those servers are doing more than 
 
 The limit of 500 active subscribers applies only to the pair of web servers needed to serve two channels.  An indefinite number of pairs
 of web servers can be behind the single pair of routers for the two channels, determined by the number of Virtual Private Servers (VPS) available within a datacenter
-that can be attached to a single pair of Virtual Private Clouds (VPC).
+that can be attached to a single pair of VPC.  For the experimental production implementation, the limit is 125 web servers per channel.
 
 
 # Export Restrictions ; Military, Dual-use, and Critical Infrastructure Applications
