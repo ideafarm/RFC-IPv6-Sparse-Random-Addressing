@@ -88,7 +88,7 @@ with, or not presently interested in, technical detail can skip to the "Cutting 
 
 # Global BGP Control Plane Load
 
-The fallback system does not use a BGP peer.  The primary system impacts BGP as follows.
+The fallback system (future) does not use a BGP peer.  The primary system impacts BGP as follows.
 
 At the beginning of each 84 second interval, the BGP speaker updates its active set of 16 distinct IPv6 /48 prefixes using a First-In,
 First-Out (FIFO) sliding window.  The oldest prefix is withdrawn (MP_UNREACH_NLRI) and replaced by a newly drawn distinct advertised
