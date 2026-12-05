@@ -154,7 +154,7 @@ The experimental production implementation can scale to 125 web server pairs per
 active users.  So each cluster can service about 62,500 active subscribers.  If every one of the eight billion humans alive were to be active, say during
 a global catastrophe, that would require 256,000 routers (BGP speakers).
 
-Even if the TAM is only niche, the optimal number of channels is at least several hundred, in order to exploit BGP propogation delays and to harden the system
+Even if the Total Available Market (TAM) is only niche, the optimal number of channels is at least several hundred, in order to exploit BGP propogation delays and to harden the system
 against route hijacking.  In such a scenario, the "client key" program that each subscriber uses would be smart enough to monitor the status of all channels and
 to use whichever channel is currently providing the lowest latency.
 
@@ -239,7 +239,7 @@ The author personally developed the concepts presented in this document, as well
 code, and this was done solely at own expense over a 35 year period.
 
 
-# Likely Number of Implementations (Web Hosting providers) and Total Available Market (TAM)
+# Likely Number of Implementations (Web Hosting providers) and TAM
 
 The experimental production implementation of the proposed solution uses twelve inexpensive VPS and a single /36 address block for the primary system, including
 order fulfillment.  If
