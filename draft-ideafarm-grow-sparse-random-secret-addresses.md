@@ -325,8 +325,8 @@ to secret allowlisted /96 prefixes.  To protect routers from hypervolumetric car
 randomized and changed every 84 seconds, in order to exploit BGP route propagation delay to create a race
 condition that favors client peers and handicaps attackers.  (By the time that a malicious botnet can target
 the newly announced prefix and ramp up volume, the system is no longer using that prefix.)  To eliminate any
-incentive for bad actors to attack, the system is designed to detect any significant attack within seconds and
-to immediately withdraw all /48 prefixes for several hours and to fall back to an alternative system that
+incentive for bad actors to attack, the system is designed to detect any significant attack within seconds,
+to immediately withdraw all /48 prefixes for several hours, and to fall back to an alternative system that
 provides reduced but adequate functionality.
 
 
