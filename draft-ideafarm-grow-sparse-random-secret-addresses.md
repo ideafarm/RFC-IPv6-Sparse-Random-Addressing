@@ -54,6 +54,8 @@ Protocol (BGP) message, creating a race that bad actors can't win.  Sparseness p
 Uniqueness creates accountability.  An orthogonally hardened fallback system deprives the attacker of any chance to inflict harm. This
 document focuses on providing hardened web hosting, but secret addresses can be applied more generally.
 
+All of the technology described in this document has been implemented in an experimental production system.
+
 
 --- middle
 
