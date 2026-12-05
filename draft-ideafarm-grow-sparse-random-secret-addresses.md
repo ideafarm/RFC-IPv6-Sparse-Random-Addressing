@@ -155,7 +155,7 @@ active users.  So each cluster can service about 62,500 active subscribers.  If 
 a global catastrophe, that would require 256,000 routers (BGP speakers).
 
 Even if the Total Available Market (TAM) is only niche, the optimal number of channels is at least several hundred, in order to fully exploit geographic dispersion
-in BGP propogation delays to harden the system against DDOS attacks.  In such a scenario, the "client key" program that each subscriber uses would be smart enough to monitor the status of all channels and
+in BGP propogation delays to harden the system against DDOS attacks and route hijacking.  In such a scenario, the "client key" program that each subscriber uses would be smart enough to monitor the status of all channels and
 to use whichever channel is currently providing the lowest latency.
 
 These estimates arise from the assumption that each web server can only handle 500 active subscribers, due to administration of constantly changing IPv6
