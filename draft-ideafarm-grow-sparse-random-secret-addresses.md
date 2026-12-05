@@ -186,7 +186,7 @@ Even when the primary system is communicating in-the-clear, using "address mode"
 that program authenticates (future) the server that it is peering with, by verifying that the server knows a time-based password used
 only for that purpose.
 
-The combination of the two orthogonal systems is largely redundant, with each system, by standing ready to step in, serving
+The combination (future) of the two orthogonal systems is largely redundant, with each system, by standing ready to step in, serving
 to discourage an attack on the other system.  An attacker who is able to monitor BGP knows that an expensive, vigorous attack
 on advertised prefixes will merely result in clients switching to the fallback system, which can only be attacked by infiltrating
 a subscriber trust-circle.  An attack on a subscriber trust circle only affects a few subscribers, and has no effect at all
