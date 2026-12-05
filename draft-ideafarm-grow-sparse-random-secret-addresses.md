@@ -159,7 +159,7 @@ in BGP propogation delays to harden the system against DDOS attacks and route hi
 to use whichever channel is currently providing the lowest latency.
 
 These estimates arise from the assumption that each web server can only handle 500 active subscribers, due to administration of constantly changing IPv6
-addresses bound to the network interface.  Further experimentation and architectural innovation might reveal that the limit is much higher, which would
+addresses bound to the network interface.  Further experimentation and architectural innovation might reveal that the limit is higher, which would
 proportionately reduce the number of channels (BGP speaker routers) required.
 
 # Robustness, Attack Surface, and Blast Radius
