@@ -114,15 +114,15 @@ suppression is astronomically small. To eliminate the need to maintain and secre
 Deploying sparse random addresses in this way, with each server cluster emitting a BGP UPDATE (add+withdraw) message every 84 seconds,
 would place a new processing burden on the global BGP system, but that burden is optimized to be trivial.  Further discussion is warranted.
 
-For simplicity, this document presents the proposed solution as implemented with a single router and a single web server.  But the experimental
-production implementation uses two "channels", with updates in the second channel timed 42 seconds after updates in the first channel.  This is
+For simplicity, this document presents the proposed solution as implemented with a single router ("channel") and a single web server.  But the experimental
+production implementation uses two channels, with updates in the second channel timed 42 seconds after updates in the first channel.  This is
 to give each channel's router and web server time to reconfigure themselves.  The 84 second interval was chosen to be as short as possible while
 being long enough for reconfiguration to be completed reliably.  This interval length is more than double the standard 30-second eBGP Minimum
 Route Advertisement Interval (MRAI) suggested in RFC 4271 (Section 9.2.1.1), preventing downstream BGP speakers from coalescing consecutive update cycles.
 
 At scale, each channel is served by a server cluster in a single datacenter.  A minimum of two channels is required, but at scale, many channels will
-be used, served at topologically dispersed datacenters.  Each channel uses a single BGP speaker router forwarding to an indefinite number of web
-servers.
+be used, served at topologically dispersed datacenters.  Each channel "cluster" contains a single BGP speaker router forwarding to an indefinite number of web
+servers over a Virtual Private Cloud (VPC) Local Area Network (LAN) within a single datacenter.
 
 
 # Global Routing Degradation at Scale
