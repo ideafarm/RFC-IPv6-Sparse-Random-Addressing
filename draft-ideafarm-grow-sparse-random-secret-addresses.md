@@ -419,7 +419,7 @@ no need to enforse sparseness in real time as long as there is a penalty for abu
 delegation.  This warrants further discussion.
 
 Arguendo, consider one simple algorithm for enforcing sparseness in hardware in real-time.
-Hardware globally routes a prefix of any length requires each prefix to be nibble-wise unique, byte-wise unique, or word-wise unique.  For example, if
+Hardware globally routes a prefix of any length but requires each prefix to be nibble-wise unique, byte-wise unique, or word-wise unique.  For example, if
 the prefix
 
     1111:2222:3333:4444:5555:6666:7777::/112
@@ -444,9 +444,9 @@ The problem with limiting DFZ prefix space in this way is that if a router can c
 
 There is no benefit from reserving a block for sparse secret addresses unless longer addresses are given global routability
 within that block, and this SHOULD NOT be done without enforcing sparseness in some standard way and MUST NOT be done in
-a way that enables the calculation of deactivated addresses in real time.  For these reasons, sparseness SHOULD BE enforced
-by imposing a limit of X percent of the delegated block, calculated as an average over samples taken over a long period,
-such as a month.  Further discussion is warranted.
+a way that enables the calculation of deactivated addresses in real time.  For these reasons, sparseness MUST BE enforced
+administratively, and SHOULD BE enforced by imposing a limit of X percent of the delegated block, calculated as an average
+over samples taken over a long period, such as a month.  Further discussion is warranted.
 
 
 # IANA Considerations
